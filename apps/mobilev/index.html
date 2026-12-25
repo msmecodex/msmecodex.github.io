@@ -209,10 +209,12 @@
       <div class="max-w-6xl mx-auto px-6">
         <h2 class="text-3xl font-extrabold text-gray-900 mb-8">Available Platforms</h2>
         <div class="grid gap-6 md:grid-cols-3 mb-16">
-          <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
-            <div class="text-xs font-bold uppercase text-pink-600 mb-1">Android</div>
-            <h3 class="text-xl font-bold mb-1">Google Play Store</h3>
-            <p class="text-xs text-gray-500 mb-4">v2.0.0 • com.msmecodex.mobilev_sender</p>
+          <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase text-pink-600 mb-1">Android</div>
+              <h3 class="text-xl font-bold mb-1">Google Play Store</h3>
+              <p class="text-xs text-gray-500 mb-4">v2.0.0 • com.msmecodex.mobilev_sender</p>
+            </div>
             <a href="https://play.google.com/store/apps/details?id=com.msmecodex.mobilev_sender" target="_blank"
               rel="noopener"
               class="block text-center w-full py-3 rounded-full font-bold gradient text-white shadow btn-glow">
@@ -220,12 +222,14 @@
             </a>
           </div>
 
-          <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
-            <div class="text-xs font-bold uppercase text-orange-500 mb-1">macOS</div>
-            <h3 class="text-xl font-bold mb-1">Homebrew Cask</h3>
-            <p class="text-xs text-gray-500 mb-3">v2.0.2 • Run in Terminal</p>
-            <div class="bg-gray-900 text-emerald-300 text-xs rounded-xl p-3 mb-4 overflow-x-auto select-all">
-              <code>brew install --cask msmecodex/tap/mobilev</code>
+          <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase text-orange-500 mb-1">macOS</div>
+              <h3 class="text-xl font-bold mb-1">Homebrew Cask</h3>
+              <p class="text-xs text-gray-500 mb-3">v2.0.2 • Run in Terminal</p>
+              <div class="bg-gray-900 text-emerald-300 text-[11px] font-mono rounded-xl px-3 py-2 mb-4 overflow-x-auto whitespace-nowrap select-all">
+                <code>brew install --cask msmecodex/tap/mobilev</code>
+              </div>
             </div>
             <button type="button" onclick="copyBrewCommand(this, 'brew install --cask msmecodex/tap/mobilev')"
               class="block text-center w-full py-3 rounded-full font-bold gradient text-white shadow btn-glow cursor-pointer">
@@ -233,10 +237,12 @@
             </button>
           </div>
 
-          <div class="bg-white rounded-2xl p-6 shadow-sm border border-dashed border-gray-200 bg-gray-50/70">
-            <div class="text-xs font-bold uppercase text-gray-400 mb-1">Windows / iOS / Linux</div>
-            <h3 class="text-xl font-bold text-gray-500 mb-1">Coming Soon</h3>
-            <p class="text-xs text-gray-400 mb-4">Additional platforms will be added gradually.</p>
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-dashed border-gray-200 bg-gray-50/70 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase text-gray-400 mb-1">Windows / iOS / Linux</div>
+              <h3 class="text-xl font-bold text-gray-500 mb-1">Coming Soon</h3>
+              <p class="text-xs text-gray-400 mb-4">Additional platforms will be added gradually.</p>
+            </div>
             <span class="block text-center w-full py-3 rounded-full font-semibold bg-gray-200 text-gray-600">In
               Roadmap</span>
           </div>
