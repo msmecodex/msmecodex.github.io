@@ -1,4 +1,4 @@
-# MSMECodex Official App Hub (`msmecodex.github.io`)
+# MSMECodex Official App Hub (`msmecodex.com`)
 
 Official company app hub and download portal for **MSMECodex** and **Tarun Kumar**, built in the visual style of [msmecodex.com](https://msmecodex.com/).
 
