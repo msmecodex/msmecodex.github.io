@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <title>Mobilev (v2.0.0) – Play Store &amp; macOS DMG | MSMECodex</title>
+  <meta name="description" content="Download Mobilev on Google Play Store or macOS (.dmg). Cast local videos, music, photos, and PDFs to Android TV or Google TV." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+</head>
+<body class="leading-normal tracking-normal text-white gradient">
+
+  <nav id="header" class="fixed top-0 z-30 w-full text-white bg-white shadow">
+    <div class="container flex flex-wrap items-center justify-between w-full py-4 mx-auto mt-0 px-4">
+      <div class="flex items-center"><a href="../../index.html" class="flex items-center gap-3"><img src="../../assets/logo.svg" alt="MSMECodex Logo" class="h-12 w-auto object-contain" /></a></div>
+      <div class="block lg:hidden"><button id="nav-toggle" class="flex items-center px-3 py-2 text-gray-600 border border-gray-400 rounded"><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z"/></svg></button></div>
+      <div id="nav-content" class="z-20 grow hidden w-full p-4 mt-2 text-black lg:flex lg:items-center lg:w-auto lg:mt-0 lg:bg-transparent lg:p-0 bg-white">
+        <ul class="items-center justify-end flex-1 list-reset lg:flex">
+          <li class="mr-3"><a href="../../index.html" class="inline-block px-4 py-2 text-black no-underline hover:text-pink-600">Home</a></li>
+          <li class="relative mr-3 mb-3 group lg:mb-0">
+            <button id="apps-toggle" type="button" class="inline-block px-4 py-2 font-bold text-black w-full text-left lg:w-auto hover:text-pink-600">Apps ▾</button>
+            <ul id="apps-menu" class="hidden lg:absolute lg:left-0 lg:mt-2 min-w-56 bg-white shadow-xl px-1 py-1 rounded-xl border border-gray-100 lg:group-hover:block">
+              <li><a href="../mobilev/index.html" class="block px-4 py-2 text-sm font-bold text-pink-600 bg-pink-50 rounded-lg">Mobilev</a></li>
+              <li><a href="../mobilev-tv/index.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100 rounded-lg">MobilevTv</a></li>
+              <li><a href="../tactpdf/index.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100 rounded-lg">TactPDF</a></li>
+            </ul>
+          </li>
+          <li class="mr-3"><a href="../../about.html" class="inline-block px-4 py-2 text-black no-underline hover:text-pink-600">About</a></li>
+          <li class="mr-3"><a href="../../contact.html" class="inline-block px-4 py-2 text-black no-underline hover:text-pink-600">Contact</a></li>
+        </ul>
+        <a href="#downloads" class="inline-block px-7 py-3 mx-auto mt-4 font-bold rounded-full shadow lg:mx-0 lg:mt-0 gradient text-white btn-glow">Download Mobilev</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- App Hero -->
+  <section class="pt-32 pb-10">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-10">
+      <div class="w-full md:w-3/5">
+        <a href="../../index.html#apps-grid" class="inline-flex items-center text-sm text-white/85 hover:text-white mb-4">← Back to All Apps</a>
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-16 h-16 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg">
+            <img src="../../assets/apps/mobilev_logo.png" alt="Mobilev Logo" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-white/20">Media Casting</span>
+            <span class="ml-2 text-sm text-white/90">v2.0.0 (Android) • v1.0.0 (macOS DMG)</span>
+          </div>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">Mobilev</h1>
+        <p class="text-lg md:text-xl text-white/90 mb-8">
+          Cast local videos, music, photos, and PDF documents directly to Android TV or Google TV over your local Wi-Fi network. Local files stay on your network—no cloud uploads.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="https://play.google.com/store/apps/details?id=com.msmecodex.mobilev_sender" target="_blank" rel="noopener"
+            class="px-8 py-4 font-bold text-gray-800 bg-white rounded-full shadow-lg hover:scale-105 transition">
+            Get on Google Play
+          </a>
+          <a href="../../downloads/Mobilev-v1.0.0-macOS.dmg" download
+            class="px-7 py-4 font-semibold text-white border border-white/60 rounded-full hover:bg-white/15 transition">
+            Download macOS (.dmg)
+          </a>
+        </div>
+      </div>
+
+      <div class="w-full md:w-2/5">
+        <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-3xl p-6 shadow-2xl">
+          <div class="text-xs uppercase tracking-wider text-white/80 mb-3">App Details</div>
+          <ul class="space-y-3 text-sm">
+            <li class="flex justify-between border-b border-white/15 pb-2"><span>Android Package</span><strong>com.msmecodex.mobilev_sender</strong></li>
+            <li class="flex justify-between border-b border-white/15 pb-2"><span>Android Version</span><strong>v2.0.0</strong></li>
+            <li class="flex justify-between border-b border-white/15 pb-2"><span>macOS Installer</span><strong>v1.0.0 (.dmg • 23.9 MB)</strong></li>
+            <li class="flex justify-between border-b border-white/15 pb-2"><span>Companion TV App</span><a href="../mobilev-tv/index.html" class="underline font-bold">MobilevTv →</a></li>
+            <li class="flex justify-between"><span>Languages</span><strong>20 Languages ✓</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="relative -mt-8"><svg viewBox="0 0 1428 174" xmlns="http://www.w3.org/2000/svg"><g fill="#FFFFFF" transform="translate(-4.000000, 76.000000)"><path d="M0.457,34.035 C57.086,53.198 98.208,65.809 123.822,71.865 C181.454,85.495 234.295,90.29 272.033,93.459 C311.355,96.759 396.635,95.801 461.025,91.663 C486.76,90.01 518.727,86.372 556.926,80.752 C595.747,74.596 622.372,70.008 636.799,66.991 C663.913,61.324 712.501,49.503 727.605,46.128 C780.47,34.317 818.839,22.532 856.324,15.904 C922.689,4.169 955.676,2.522 1011.185,0.432 C1060.705,1.477 1097.39,3.129 1121.236,5.387 C1161.703,9.219 1208.621,17.821 1235.4,22.304 C1285.855,30.748 1354.351,47.432 1440.886,72.354 L1441.191,104.352 L1.121,104.031 L0.457,34.035 Z"></path></g></svg></div>
+
+  <!-- Downloads & Features -->
+  <section id="downloads" class="py-16 bg-gray-50 text-gray-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-extrabold text-gray-900 mb-8">Available Platforms</h2>
+      <div class="grid gap-6 md:grid-cols-3 mb-16">
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
+          <div class="text-xs font-bold uppercase text-pink-600 mb-1">Android</div>
+          <h3 class="text-xl font-bold mb-1">Google Play Store</h3>
+          <p class="text-xs text-gray-500 mb-4">v2.0.0 • com.msmecodex.mobilev_sender</p>
+          <a href="https://play.google.com/store/apps/details?id=com.msmecodex.mobilev_sender" target="_blank" rel="noopener"
+            class="block text-center w-full py-3 rounded-full font-bold gradient text-white shadow btn-glow">
+            Open Play Store
+          </a>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
+          <div class="text-xs font-bold uppercase text-orange-500 mb-1">macOS</div>
+          <h3 class="text-xl font-bold mb-1">macOS Disk Image (.dmg)</h3>
+          <p class="text-xs text-gray-500 mb-4">v1.0.0 • Mobilev-v1.0.0-macOS.dmg (23.9 MB)</p>
+          <a href="../../downloads/Mobilev-v1.0.0-macOS.dmg" download
+            class="block text-center w-full py-3 rounded-full font-bold gradient text-white shadow btn-glow">
+            Download .dmg
+          </a>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-dashed border-gray-200 bg-gray-50/70">
+          <div class="text-xs font-bold uppercase text-gray-400 mb-1">Windows / iOS / Linux</div>
+          <h3 class="text-xl font-bold text-gray-500 mb-1">Coming Soon</h3>
+          <p class="text-xs text-gray-400 mb-4">Additional platforms will be added gradually.</p>
+          <span class="block text-center w-full py-3 rounded-full font-semibold bg-gray-200 text-gray-600">In Roadmap</span>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-gray-900 mb-6">Key Features</h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <h4 class="font-bold mb-2">QR &amp; PIN Pairing</h4>
+          <p class="text-sm text-gray-600">Scan the TV QR code or connect via IP and 6-digit PIN over local Wi-Fi.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <h4 class="font-bold mb-2">Subtitles &amp; Speed</h4>
+          <p class="text-sm text-gray-600">Apply UTF-8 SRT or WebVTT captions with timing, size, color, and 0.5×–2× playback speed.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <h4 class="font-bold mb-2">Custom Play Queue</h4>
+          <p class="text-sm text-gray-600">Mix local videos &amp; audio, reorder tracks, and toggle Auto Play Next.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <h4 class="font-bold mb-2">Private Mode &amp; PDFs</h4>
+          <p class="text-sm text-gray-600">Cast single files without sharing your library; zoom, pan &amp; rotate images or PDF pages.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-gray-950 text-white py-12 text-center">
+    <p class="text-sm text-white/70">© 2026 MSMECodex &amp; Tarun Kumar. All rights reserved. • <a href="../../index.html" class="underline hover:text-white">All MSMECodex Apps</a> • <a href="terms-and-conditions.html" class="underline hover:text-white">Mobilev Terms</a> • <a href="privacy-policy.html" class="underline hover:text-white">Mobilev Privacy</a></p>
+  </footer>
+  <script src="../../assets/js/apps-data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

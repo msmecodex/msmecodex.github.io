@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <title>Contact MSMECodex – App Support &amp; Inquiries</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="leading-normal tracking-normal text-white gradient">
+
+  <nav id="header" class="fixed top-0 z-30 w-full text-white bg-white shadow">
+    <div class="container flex flex-wrap items-center justify-between w-full py-4 mx-auto mt-0 px-4">
+      <div class="flex items-center"><a href="index.html" class="flex items-center gap-3"><img src="assets/logo.svg" alt="MSMECodex Logo" class="h-12 w-auto object-contain" /></a></div>
+      <div class="block lg:hidden"><button id="nav-toggle" class="flex items-center px-3 py-2 text-gray-600 border border-gray-400 rounded"><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z"/></svg></button></div>
+      <div id="nav-content" class="z-20 grow hidden w-full p-4 mt-2 text-black lg:flex lg:items-center lg:w-auto lg:mt-0 lg:bg-transparent lg:p-0 bg-white">
+        <ul class="items-center justify-end flex-1 list-reset lg:flex">
+          <li class="mr-3"><a href="index.html" class="inline-block px-4 py-2 text-black no-underline hover:text-pink-600">Home</a></li>
+          <li class="relative mr-3 mb-3 group lg:mb-0">
+            <button id="apps-toggle" type="button" class="inline-block px-4 py-2 text-black w-full text-left lg:w-auto hover:text-pink-600">Apps ▾</button>
+            <ul id="apps-menu" class="hidden lg:absolute lg:left-0 lg:mt-2 min-w-56 bg-white shadow-xl px-1 py-1 rounded-xl border border-gray-100 lg:group-hover:block">
+              <li><a href="apps/mobilev/index.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100 rounded-lg">Mobilev</a></li>
+              <li><a href="apps/mobilev-tv/index.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100 rounded-lg">MobilevTv</a></li>
+              <li><a href="apps/tactpdf/index.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100 rounded-lg">TactPDF</a></li>
+            </ul>
+          </li>
+          <li class="mr-3"><a href="about.html" class="inline-block px-4 py-2 text-black no-underline hover:text-pink-600">About</a></li>
+          <li class="mr-3"><a href="contact.html" class="inline-block px-4 py-2 font-bold text-black no-underline">Contact</a></li>
+        </ul>
+        <a href="index.html#apps-grid" class="inline-block px-7 py-3 mx-auto mt-4 font-bold rounded-full shadow lg:mx-0 lg:mt-0 gradient text-white btn-glow">Download Apps</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="pt-36 pb-16 text-center">
+    <div class="container mx-auto px-6 max-w-3xl">
+      <p class="uppercase tracking-widest text-sm font-semibold text-white/90">Contact Us</p>
+      <h1 class="my-4 text-4xl md:text-5xl font-bold">App Support &amp; Platform Requests</h1>
+      <p class="text-lg text-white/90">Need help with Mobilev, MobilevTv, or TactPDF? Send us a message below.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-gray-50 text-gray-900">
+    <div class="max-w-2xl mx-auto px-6">
+      <form onsubmit="event.preventDefault(); document.getElementById('contact-success').classList.remove('hidden'); this.reset();" class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 space-y-5">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name</label>
+          <input type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pink-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+          <input type="email" required placeholder="you@company.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pink-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Application</label>
+          <select class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pink-500 focus:outline-none">
+            <option>Mobilev</option>
+            <option>MobilevTv</option>
+            <option>TactPDF</option>
+            <option>Custom App / General</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Message</label>
+          <textarea rows="4" required placeholder="How can we help?" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pink-500 focus:outline-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full font-bold gradient text-white shadow btn-glow transition cursor-pointer">
+          Send Message
+        </button>
+        <div id="contact-success" class="hidden p-4 rounded-xl bg-emerald-50 text-emerald-700 text-sm font-medium">
+          Thank you! Your message has been noted.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-gray-950 text-white py-12 text-center">
+    <p class="text-sm text-white/70">© 2026 MSMECodex &amp; Tarun Kumar. All rights reserved. • <a href="index.html" class="underline hover:text-white">Back to App Hub</a></p>
+  </footer>
+  <script src="assets/js/apps-data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
