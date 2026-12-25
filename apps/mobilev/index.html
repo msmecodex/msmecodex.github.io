@@ -6,6 +6,93 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <title>Mobilev (v2.0.0) – Play Store &amp; macOS DMG | MSMECodex</title>
   <meta name="description" content="Download Mobilev on Google Play Store or macOS (.dmg). Cast local videos, music, photos, and PDFs to Android TV or Google TV." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://msmecodex.github.io/apps/mobilev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MSMECodex" />
+  <meta property="og:title" content="Mobilev (v2.0.0) – Local Media Casting for Android &amp; macOS" />
+  <meta property="og:description" content="Cast local videos, music, photos, and PDFs to Android TV or Google TV over local Wi-Fi—no cloud uploads." />
+  <meta property="og:url" content="https://msmecodex.github.io/apps/mobilev/" />
+  <meta property="og:image" content="https://msmecodex.github.io/assets/apps/mobilev_logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mobilev (v2.0.0) – Local Media Casting for Android &amp; macOS" />
+  <meta name="twitter:description" content="Cast local videos, music, photos, and PDFs to Android TV or Google TV over local Wi-Fi—no cloud uploads." />
+  <meta name="twitter:image" content="https://msmecodex.github.io/assets/apps/mobilev_logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Mobilev",
+        "alternateName": "com.msmecodex.mobilev_sender",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Android, macOS",
+        "softwareVersion": "2.0.0",
+        "description": "Cast local videos, music, photos, and PDF documents directly to Android TV or Google TV over your local Wi-Fi network without cloud uploads.",
+        "url": "https://msmecodex.github.io/apps/mobilev/",
+        "downloadUrl": "https://msmecodex.github.io/downloads/Mobilev-v1.0.0-macOS.dmg",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.msmecodex.mobilev_sender",
+        "image": "https://msmecodex.github.io/assets/apps/mobilev_logo.png",
+        "inLanguage": ["en"],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "MSMECodex",
+          "url": "https://msmecodex.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://msmecodex.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Mobilev", "item": "https://msmecodex.github.io/apps/mobilev/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Mobilev cast media to Android TV without cloud uploads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mobilev streams local videos, music, photos, and PDFs directly over your local Wi-Fi network to the MobilevTv receiver app, so your files never leave your network."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms support Mobilev?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mobilev is available on Android via Google Play Store (v2.0.0, com.msmecodex.mobilev_sender) and on macOS via the official .dmg installer (v1.0.0, 23.9 MB)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I pair Mobilev with my TV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install MobilevTv on your Android TV or Google TV, then scan the on-screen QR code or enter the TV IP address and 6-digit PIN from Mobilev on your phone or Mac."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Mobilev support subtitles and playback speed controls?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Mobilev supports UTF-8 SRT and WebVTT subtitles with customizable timing, size, and color, along with 0.5x to 2x playback speed and custom play queues."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
 </head>
@@ -35,6 +122,7 @@
   </nav>
 
   <!-- App Hero -->
+  <main>
   <section class="pt-32 pb-10">
     <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-10">
       <div class="w-full md:w-3/5">
@@ -115,26 +203,47 @@
       </div>
 
       <h2 class="text-2xl font-extrabold text-gray-900 mb-6">Key Features</h2>
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-16">
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-          <h4 class="font-bold mb-2">QR &amp; PIN Pairing</h4>
+          <h3 class="font-bold mb-2">QR &amp; PIN Pairing</h3>
           <p class="text-sm text-gray-600">Scan the TV QR code or connect via IP and 6-digit PIN over local Wi-Fi.</p>
         </div>
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-          <h4 class="font-bold mb-2">Subtitles &amp; Speed</h4>
+          <h3 class="font-bold mb-2">Subtitles &amp; Speed</h3>
           <p class="text-sm text-gray-600">Apply UTF-8 SRT or WebVTT captions with timing, size, color, and 0.5×–2× playback speed.</p>
         </div>
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-          <h4 class="font-bold mb-2">Custom Play Queue</h4>
+          <h3 class="font-bold mb-2">Custom Play Queue</h3>
           <p class="text-sm text-gray-600">Mix local videos &amp; audio, reorder tracks, and toggle Auto Play Next.</p>
         </div>
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-          <h4 class="font-bold mb-2">Private Mode &amp; PDFs</h4>
+          <h3 class="font-bold mb-2">Private Mode &amp; PDFs</h3>
           <p class="text-sm text-gray-600">Cast single files without sharing your library; zoom, pan &amp; rotate images or PDF pages.</p>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-gray-900 mb-6">Frequently Asked Questions</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <h3 class="font-bold text-gray-900 mb-2">How does Mobilev cast media to Android TV without cloud uploads?</h3>
+          <p class="text-sm text-gray-600">Mobilev streams local videos, music, photos, and PDFs directly over your local Wi-Fi network to the MobilevTv receiver app, so your files never leave your network.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <h3 class="font-bold text-gray-900 mb-2">Which platforms support Mobilev?</h3>
+          <p class="text-sm text-gray-600">Mobilev is available on Android via Google Play Store (v2.0.0, <code>com.msmecodex.mobilev_sender</code>) and on macOS via the official <code>.dmg</code> installer (v1.0.0, 23.9 MB).</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <h3 class="font-bold text-gray-900 mb-2">How do I pair Mobilev with my TV?</h3>
+          <p class="text-sm text-gray-600">Install MobilevTv on your Android TV or Google TV, then scan the on-screen QR code or enter the TV IP address and 6-digit PIN from Mobilev on your phone or Mac.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <h3 class="font-bold text-gray-900 mb-2">Does Mobilev support subtitles and playback speed controls?</h3>
+          <p class="text-sm text-gray-600">Yes. Mobilev supports UTF-8 SRT and WebVTT subtitles with customizable timing, size, and color, along with 0.5× to 2× playback speed and custom play queues.</p>
         </div>
       </div>
     </div>
   </section>
+  </main>
 
   <footer class="bg-gray-950 text-white py-12 text-center">
     <p class="text-sm text-white/70">© 2026 MSMECodex &amp; Tarun Kumar. All rights reserved. • <a href="../../index.html" class="underline hover:text-white">All MSMECodex Apps</a> • <a href="terms-and-conditions.html" class="underline hover:text-white">Mobilev Terms</a> • <a href="privacy-policy.html" class="underline hover:text-white">Mobilev Privacy</a></p>

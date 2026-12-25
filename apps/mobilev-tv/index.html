@@ -6,6 +6,91 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <title>MobilevTv (v2.0.0) – Android TV Play Store | MSMECodex</title>
   <meta name="description" content="Download MobilevTv on Google Play Store for Android TV and Google TV. Companion receiver for Mobilev local media casting." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://msmecodex.github.io/apps/mobilev-tv/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MSMECodex" />
+  <meta property="og:title" content="MobilevTv (v2.0.0) – Android TV &amp; Google TV Receiver | MSMECodex" />
+  <meta property="og:description" content="Official Android TV &amp; Google TV receiver for Mobilev. Auto-discovers senders via mDNS and plays local media over Wi-Fi." />
+  <meta property="og:url" content="https://msmecodex.github.io/apps/mobilev-tv/" />
+  <meta property="og:image" content="https://msmecodex.github.io/assets/apps/mobilev_logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MobilevTv (v2.0.0) – Android TV &amp; Google TV Receiver | MSMECodex" />
+  <meta name="twitter:description" content="Official Android TV &amp; Google TV receiver for Mobilev. Auto-discovers senders via mDNS and plays local media over Wi-Fi." />
+  <meta name="twitter:image" content="https://msmecodex.github.io/assets/apps/mobilev_logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "MobilevTv",
+        "alternateName": "com.msmecodex.mobilev_tv",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Android TV, Google TV",
+        "softwareVersion": "2.0.0",
+        "description": "The official big-screen TV receiver for Mobilev. Automatically discovers your phone or Mac on local Wi-Fi via mDNS, displays QR/PIN pairing, and plays videos, music, photos, and PDFs smoothly.",
+        "url": "https://msmecodex.github.io/apps/mobilev-tv/",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.msmecodex.mobilev_tv",
+        "image": "https://msmecodex.github.io/assets/apps/mobilev_logo.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "MSMECodex",
+          "url": "https://msmecodex.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://msmecodex.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "MobilevTv", "item": "https://msmecodex.github.io/apps/mobilev-tv/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is MobilevTv used for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MobilevTv is the official Android TV and Google TV receiver app for Mobilev. It receives and plays local videos, music, photos, and PDFs cast from your Android phone or Mac over local Wi-Fi."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does MobilevTv discover my phone or Mac?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MobilevTv uses mDNS for instant automatic discovery on your local Wi-Fi network, so you do not need manual IP configuration."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is casting to MobilevTv secure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. MobilevTv uses authenticated WebSocket (WSS) and HTTPS with QR code and 6-digit PIN pairing so only authorized devices can cast to your TV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which TV platforms are supported by MobilevTv?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MobilevTv (v2.0.0, com.msmecodex.mobilev_tv) is available on Google Play Store for Android TV and Google TV. Samsung Tizen, LG webOS, and Apple TV are on the roadmap."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../../assets/css/styles.css" />
 </head>
@@ -35,6 +120,7 @@
   </nav>
 
   <!-- App Hero -->
+  <main>
   <section class="pt-32 pb-10">
     <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-10">
       <div class="w-full md:w-3/5">
@@ -104,26 +190,47 @@
       </div>
 
       <h2 class="text-2xl font-extrabold text-gray-900 mb-6">Key Features</h2>
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-16">
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-          <h4 class="font-bold mb-2">Instant mDNS Discovery</h4>
+          <h3 class="font-bold mb-2">Instant mDNS Discovery</h3>
           <p class="text-sm text-gray-600">Automatically finds Mobilev senders on your Wi-Fi with zero manual IP setup.</p>
         </div>
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-          <h4 class="font-bold mb-2">Smooth TV Playback</h4>
+          <h3 class="font-bold mb-2">Smooth TV Playback</h3>
           <p class="text-sm text-gray-600">Smooth video &amp; audio playback with Fit, Stretch, and Zoom screen modes.</p>
         </div>
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-          <h4 class="font-bold mb-2">8s Photo Slideshow</h4>
+          <h3 class="font-bold mb-2">8s Photo Slideshow</h3>
           <p class="text-sm text-gray-600">View cast photos and PDF pages on your TV with remote zoom, pan, and rotation.</p>
         </div>
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-          <h4 class="font-bold mb-2">Authenticated WSS</h4>
+          <h3 class="font-bold mb-2">Authenticated WSS</h3>
           <p class="text-sm text-gray-600">Secure QR &amp; PIN pairing ensures only your authorized devices can cast to your TV.</p>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-gray-900 mb-6">Frequently Asked Questions</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <h3 class="font-bold text-gray-900 mb-2">What is MobilevTv used for?</h3>
+          <p class="text-sm text-gray-600">MobilevTv is the official Android TV and Google TV receiver app for Mobilev. It receives and plays local videos, music, photos, and PDFs cast from your Android phone or Mac over local Wi-Fi.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <h3 class="font-bold text-gray-900 mb-2">How does MobilevTv discover my phone or Mac?</h3>
+          <p class="text-sm text-gray-600">MobilevTv uses mDNS for instant automatic discovery on your local Wi-Fi network, so you do not need manual IP configuration.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <h3 class="font-bold text-gray-900 mb-2">Is casting to MobilevTv secure?</h3>
+          <p class="text-sm text-gray-600">Yes. MobilevTv uses authenticated WebSocket (WSS) and HTTPS with QR code and 6-digit PIN pairing so only authorized devices can cast to your TV.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <h3 class="font-bold text-gray-900 mb-2">Which TV platforms are supported by MobilevTv?</h3>
+          <p class="text-sm text-gray-600">MobilevTv (v2.0.0, <code>com.msmecodex.mobilev_tv</code>) is available on Google Play Store for Android TV and Google TV. Samsung Tizen, LG webOS, and Apple TV are on the roadmap.</p>
         </div>
       </div>
     </div>
   </section>
+  </main>
 
   <footer class="bg-gray-950 text-white py-12 text-center">
     <p class="text-sm text-white/70">© 2026 MSMECodex &amp; Tarun Kumar. All rights reserved. • <a href="../../index.html" class="underline hover:text-white">All MSMECodex Apps</a> • <a href="terms-and-conditions.html" class="underline hover:text-white">MobilevTv Terms</a> • <a href="privacy-policy.html" class="underline hover:text-white">MobilevTv Privacy</a></p>
