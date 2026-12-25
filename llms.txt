@@ -4,7 +4,7 @@
 
 ## Official Applications
 
-- [Mobilev](https://msmecodex.com/apps/mobilev/): Local Wi-Fi media casting app for Android (`com.msmecodex.mobilev_sender`, v2.0.0 on Google Play) and macOS (v1.0.0 `.dmg` installer, 23.9 MB). Casts local videos, music, photos, and PDFs directly to Android TV or Google TV without cloud uploads, featuring QR/PIN pairing, UTF-8 SRT/WebVTT subtitles, 0.5x-2x playback speed, custom play queues, and private mode.
+- [Mobilev](https://msmecodex.com/apps/mobilev/): Local Wi-Fi media casting app for Android (`com.msmecodex.mobilev_sender`, v2.0.0 on Google Play) and macOS (v2.0.2 `.dmg` installer, 25.3 MB). Casts local videos, music, photos, and PDFs directly to Android TV or Google TV without cloud uploads, featuring QR/PIN pairing, UTF-8 SRT/WebVTT subtitles, 0.5x-2x playback speed, custom play queues, and private mode.
 - [MobilevTv](https://msmecodex.com/apps/mobilev-tv/): Official Android TV & Google TV receiver for Mobilev (`com.msmecodex.mobilev_tv`, v2.0.0 on Google Play). Auto-discovers Mobilev senders via mDNS, supports authenticated WSS + HTTPS pairing via QR code or 6-digit PIN, and plays videos, music, photos (8s slideshow), and PDFs on big screens.
 - [TactPDF](https://msmecodex.com/apps/tactpdf/): Offline-first PDF scanner, reader, and document editor for Android 8.0+ (`com.msmecodex.tactpdf`, v0.6.0 on Google Play). Runs 100% on-device with no account required, featuring CameraX + OpenCV smart scanning, English & Hindi OCR, merge/split/rotate/sort, self-attestation stamps, PDF compression, and passport photo studio.
 

@@ -6,7 +6,7 @@ Official company app hub and download portal for **MSMECodex** and **Tarun Kumar
 
 | App | Package ID | Current Version | Platforms | Links |
 | --- | --- | --- | --- | --- |
-| **Mobilev** | `com.msmecodex.mobilev_sender` | `v2.0.0` (Android), `v1.0.0` (macOS) | Android (Google Play), macOS (`.dmg`) | [App Page](apps/mobilev/index.html) · [Privacy](apps/mobilev/privacy-policy.html) · [Terms](apps/mobilev/terms-and-conditions.html) |
+| **Mobilev** | `com.msmecodex.mobilev_sender` | `v2.0.0` (Android), `v2.0.2` (macOS) | Android (Google Play), macOS (`.dmg`) | [App Page](apps/mobilev/index.html) · [Privacy](apps/mobilev/privacy-policy.html) · [Terms](apps/mobilev/terms-and-conditions.html) |
 | **MobilevTv** | `com.msmecodex.mobilev_tv` | `v2.0.0` | Android TV / Google TV (Google Play) | [App Page](apps/mobilev-tv/index.html) · [Privacy](apps/mobilev-tv/privacy-policy.html) · [Terms](apps/mobilev-tv/terms-and-conditions.html) |
 | **TactPDF** | `com.msmecodex.tactpdf` | `v0.6.0` | Android 8.0+ (Google Play) | [App Page](apps/tactpdf/index.html) · [Privacy](apps/tactpdf/privacy-policy.html) · [Terms](apps/tactpdf/terms-and-conditions.html) |
 
@@ -42,7 +42,7 @@ Official company app hub and download portal for **MSMECodex** and **Tarun Kumar
 │       ├── apps-data.js
 │       └── main.js
 └── downloads/
-    └── Mobilev-v1.0.0-macOS.dmg        # Official macOS installer for Mobilev
+    └── Mobilev-v2.0.2-macOS.dmg        # Official macOS installer for Mobilev
 ```
 
 ## Local Preview

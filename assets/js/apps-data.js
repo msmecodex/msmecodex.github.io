@@ -17,9 +17,9 @@ window.MSME_APPS = [
       },
       {
         os: "macOS (.dmg)",
-        detail: "Mobilev-v1.0.0-macOS.dmg • 23.9 MB",
+        detail: "Mobilev-v2.0.2-macOS.dmg • 25.3 MB",
         type: "direct",
-        url: "downloads/Mobilev-v1.0.0-macOS.dmg",
+        url: "downloads/Mobilev-v2.0.2-macOS.dmg",
         cta: "Download .dmg"
       },
       {
