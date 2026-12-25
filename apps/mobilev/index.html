@@ -5,9 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
-  <title>Mobilev (v2.0.0) – Play Store &amp; macOS DMG | MSMECodex</title>
+  <title>Mobilev (v2.0.0) – Play Store &amp; macOS Homebrew | MSMECodex</title>
   <meta name="description"
-    content="Download Mobilev on Google Play Store or macOS (.dmg). Cast local videos, music, photos, and PDFs to Android TV or Google TV." />
+    content="Install Mobilev on Google Play Store or macOS via Homebrew (brew install --cask msmecodex/tap/mobilev). Cast local videos, music, photos, and PDFs to Android TV or Google TV." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="canonical" href="https://msmecodex.com/apps/mobilev/" />
   <meta property="og:type" content="website" />
@@ -35,7 +35,6 @@
         "softwareVersion": "2.0.0",
         "description": "Cast local videos, music, photos, and PDF documents directly to Android TV or Google TV over your local Wi-Fi network without cloud uploads.",
         "url": "https://msmecodex.com/apps/mobilev/",
-        "downloadUrl": "https://msmecodex.com/downloads/Mobilev-v2.0.2-macOS.dmg",
         "installUrl": "https://play.google.com/store/apps/details?id=com.msmecodex.mobilev_sender",
         "image": "https://msmecodex.com/assets/apps/mobilev_logo.png",
         "inLanguage": ["en"],
@@ -73,7 +72,7 @@
             "name": "Which platforms support Mobilev?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Mobilev is available on Android via Google Play Store (v2.0.0, com.msmecodex.mobilev_sender) and on macOS via the official .dmg installer (v2.0.2, 25.3 MB)."
+              "text": "Mobilev is available on Android via Google Play Store (v2.0.0, com.msmecodex.mobilev_sender) and on macOS via Homebrew Cask (v2.0.2): brew install --cask msmecodex/tap/mobilev."
             }
           },
           {
@@ -157,7 +156,7 @@
             <div>
               <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-white/20">Media
                 Casting</span>
-              <span class="ml-2 text-sm text-white/90">v2.0.0 (Android) • v2.0.2 (macOS DMG)</span>
+              <span class="ml-2 text-sm text-white/90">v2.0.0 (Android) • v2.0.2 (macOS Homebrew)</span>
             </div>
           </div>
           <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">Mobilev</h1>
@@ -171,9 +170,9 @@
               class="px-8 py-4 font-bold text-gray-800 bg-white rounded-full shadow-lg hover:scale-105 transition">
               Get on Google Play
             </a>
-            <a href="../../downloads/Mobilev-v2.0.2-macOS.dmg" download
+            <a href="#downloads"
               class="px-7 py-4 font-semibold text-white border border-white/60 rounded-full hover:bg-white/15 transition">
-              Download macOS (.dmg)
+              Install on macOS (Homebrew)
             </a>
           </div>
         </div>
@@ -187,7 +186,7 @@
               <li class="flex justify-between border-b border-white/15 pb-2"><span>Android
                   Version</span><strong>v2.0.0</strong></li>
               <li class="flex justify-between border-b border-white/15 pb-2"><span>macOS Installer</span><strong>v2.0.2
-                  (.dmg • 25.3 MB)</strong></li>
+                  (Homebrew Cask)</strong></li>
               <li class="flex justify-between border-b border-white/15 pb-2"><span>Companion TV App</span><a
                   href="../mobilev-tv/index.html" class="underline font-bold">MobilevTv →</a></li>
               <li class="flex justify-between"><span>Languages</span><strong>20 Languages ✓</strong></li>
@@ -223,12 +222,15 @@
 
           <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
             <div class="text-xs font-bold uppercase text-orange-500 mb-1">macOS</div>
-            <h3 class="text-xl font-bold mb-1">macOS Disk Image (.dmg)</h3>
-            <p class="text-xs text-gray-500 mb-4">v2.0.2 • Mobilev-v2.0.2-macOS.dmg (25.3 MB)</p>
-            <a href="../../downloads/Mobilev-v2.0.2-macOS.dmg" download
-              class="block text-center w-full py-3 rounded-full font-bold gradient text-white shadow btn-glow">
-              Download .dmg
-            </a>
+            <h3 class="text-xl font-bold mb-1">Homebrew Cask</h3>
+            <p class="text-xs text-gray-500 mb-3">v2.0.2 • Run in Terminal</p>
+            <div class="bg-gray-900 text-emerald-300 text-xs rounded-xl p-3 mb-4 overflow-x-auto select-all">
+              <code>brew install --cask msmecodex/tap/mobilev</code>
+            </div>
+            <button type="button" onclick="copyBrewCommand(this, 'brew install --cask msmecodex/tap/mobilev')"
+              class="block text-center w-full py-3 rounded-full font-bold gradient text-white shadow btn-glow cursor-pointer">
+              Copy Command
+            </button>
           </div>
 
           <div class="bg-white rounded-2xl p-6 shadow-sm border border-dashed border-gray-200 bg-gray-50/70">
@@ -274,8 +276,8 @@
           <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
             <h3 class="font-bold text-gray-900 mb-2">Which platforms support Mobilev?</h3>
             <p class="text-sm text-gray-600">Mobilev is available on Android via Google Play Store (v2.0.0,
-              <code>com.msmecodex.mobilev_sender</code>) and on macOS via the official <code>.dmg</code> installer
-              (v2.0.2, 25.3 MB).</p>
+              <code>com.msmecodex.mobilev_sender</code>) and on macOS via Homebrew Cask (v2.0.2):
+              <code>brew install --cask msmecodex/tap/mobilev</code>.</p>
           </div>
           <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
             <h3 class="font-bold text-gray-900 mb-2">How do I pair Mobilev with my TV?</h3>

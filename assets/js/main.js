@@ -92,6 +92,42 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalList = document.getElementById("modal-downloads-list");
   const modalClose = document.getElementById("modal-close");
 
+  window.copyBrewCommand = function (btn, command = "brew install --cask msmecodex/tap/mobilev") {
+    const finish = () => {
+      if (!btn) return;
+      const original = btn.dataset.originalLabel || btn.textContent;
+      btn.dataset.originalLabel = original;
+      btn.textContent = "Copied ✓";
+      setTimeout(() => {
+        btn.textContent = original;
+      }, 2000);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(command).then(finish).catch(() => {
+        fallbackCopy(command);
+        finish();
+      });
+    } else {
+      fallbackCopy(command);
+      finish();
+    }
+  };
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "absolute";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch (_) {}
+    document.body.removeChild(ta);
+  }
+
   window.openDownloadModal = function (slug, rootPrefix = "") {
     const app = (window.MSME_APPS || []).find((a) => a.slug === slug);
     if (!app || !modal) return;
@@ -102,7 +138,23 @@ document.addEventListener("DOMContentLoaded", () => {
     modalList.innerHTML = app.downloads
       .map((d) => {
         if (d.type === "playstore") {
+          if (d.type === "command") {
           return `
+            <div class="p-4 rounded-xl border border-gray-200 hover:border-pink-400 transition bg-gray-50 space-y-2.5">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <div class="font-semibold text-gray-900">${d.os}</div>
+                  <div class="text-xs text-gray-500 mt-0.5">${d.detail}</div>
+                </div>
+                <button type="button" onclick="copyBrewCommand(this, '${d.command}')"
+                  class="px-5 py-2 rounded-full text-sm font-bold gradient text-white shadow btn-glow transition shrink-0 cursor-pointer">
+                  ${d.cta}
+                </button>
+              </div>
+              <pre class="bg-gray-900 text-emerald-300 text-xs rounded-lg px-3 py-2.5 overflow-x-auto select-all"><code>${d.command}</code></pre>
+            </div>`;
+        }
+        return `
             <div class="flex items-center justify-between gap-4 p-4 rounded-xl border border-gray-200 hover:border-pink-400 transition bg-gray-50">
               <div>
                 <div class="font-semibold text-gray-900">${d.os}</div>
@@ -115,7 +167,23 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>`;
         }
         if (d.type === "direct") {
+          if (d.type === "command") {
           return `
+            <div class="p-4 rounded-xl border border-gray-200 hover:border-pink-400 transition bg-gray-50 space-y-2.5">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <div class="font-semibold text-gray-900">${d.os}</div>
+                  <div class="text-xs text-gray-500 mt-0.5">${d.detail}</div>
+                </div>
+                <button type="button" onclick="copyBrewCommand(this, '${d.command}')"
+                  class="px-5 py-2 rounded-full text-sm font-bold gradient text-white shadow btn-glow transition shrink-0 cursor-pointer">
+                  ${d.cta}
+                </button>
+              </div>
+              <pre class="bg-gray-900 text-emerald-300 text-xs rounded-lg px-3 py-2.5 overflow-x-auto select-all"><code>${d.command}</code></pre>
+            </div>`;
+        }
+        return `
             <div class="flex items-center justify-between gap-4 p-4 rounded-xl border border-gray-200 hover:border-pink-400 transition bg-gray-50">
               <div>
                 <div class="font-semibold text-gray-900">${d.os}</div>
@@ -125,6 +193,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 class="px-5 py-2.5 rounded-full text-sm font-bold gradient text-white shadow btn-glow transition shrink-0">
                 ${d.cta}
               </a>
+            </div>`;
+        }
+        if (d.type === "command") {
+          return `
+            <div class="p-4 rounded-xl border border-gray-200 hover:border-pink-400 transition bg-gray-50 space-y-2.5">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <div class="font-semibold text-gray-900">${d.os}</div>
+                  <div class="text-xs text-gray-500 mt-0.5">${d.detail}</div>
+                </div>
+                <button type="button" onclick="copyBrewCommand(this, '${d.command}')"
+                  class="px-5 py-2 rounded-full text-sm font-bold gradient text-white shadow btn-glow transition shrink-0 cursor-pointer">
+                  ${d.cta}
+                </button>
+              </div>
+              <pre class="bg-gray-900 text-emerald-300 text-xs rounded-lg px-3 py-2.5 overflow-x-auto select-all"><code>${d.command}</code></pre>
             </div>`;
         }
         return `

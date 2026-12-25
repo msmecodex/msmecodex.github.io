@@ -16,11 +16,11 @@ window.MSME_APPS = [
         cta: "Get on Play Store"
       },
       {
-        os: "macOS (.dmg)",
-        detail: "Mobilev-v2.0.2-macOS.dmg • 25.3 MB",
-        type: "direct",
-        url: "downloads/Mobilev-v2.0.2-macOS.dmg",
-        cta: "Download .dmg"
+        os: "macOS (Homebrew)",
+        detail: "v2.0.2 • Install via Homebrew Cask",
+        type: "command",
+        command: "brew install --cask msmecodex/tap/mobilev",
+        cta: "Copy"
       },
       {
         os: "Windows / iOS / Linux",
