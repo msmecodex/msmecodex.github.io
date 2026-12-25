@@ -23,13 +23,14 @@ const playStore = app.downloads.find((d) => d.type === "playstore");
 const brewCommand = app.downloads.find((d) => d.type === "command");
 const schema = buildSoftwareApplicationGraph(SITE_CONFIG, app);
 const gridColsClass = app.downloads.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
+const ogImage = app.logoPath.endsWith(".svg") ? SITE_CONFIG.defaultOgImage : app.logoPath;
 ---
 
 <BaseLayout
   title={app.metaTitle}
   description={app.metaDescription}
   path={`/apps/${app.slug}/`}
-  ogImage={app.logoPath}
+  ogImage={ogImage}
   schema={schema}
   ctaLabel={app.slug === "mobilev" ? `Download ${app.name}` : `Get ${app.name}`}
   ctaHref="#downloads"

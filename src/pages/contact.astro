@@ -71,18 +71,33 @@ const schema = buildSimplePageGraph(SITE_CONFIG, {
         >
           Send Message
         </button>
-        <div id="contact-success" class="hidden p-4 rounded-xl bg-emerald-50 text-emerald-700 text-sm font-medium">
-          Thank you! Your message has been noted.
+        <div id="contact-success" class="hidden p-4 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-medium space-y-1">
+          <p>Your support message has been copied to your clipboard!</p>
+          <p class="text-xs text-emerald-700">
+            Reach us directly at <a href="https://msmecodex.com" target="_blank" rel="noopener" class="underline font-bold">msmecodex.com</a> if you need immediate assistance.
+          </p>
         </div>
       </form>
     </div>
   </section>
 
   <script>
-    document.getElementById("contact-form")?.addEventListener("submit", (e) => {
+    import { copyTextWithAdapter, createBrowserClipboardAdapter } from "../lib/clipboard";
+
+    const adapter = createBrowserClipboardAdapter();
+
+    document.getElementById("contact-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const form = e.currentTarget as HTMLFormElement;
+      const name = (form.querySelector('input[type="text"]') as HTMLInputElement)?.value || "";
+      const email = (form.querySelector('input[type="email"]') as HTMLInputElement)?.value || "";
+      const app = (form.querySelector("select") as HTMLSelectElement)?.value || "";
+      const message = (form.querySelector("textarea") as HTMLTextAreaElement)?.value || "";
+
+      const formatted = `App: ${app}\nName: ${name}\nEmail: ${email}\nMessage: ${message}`;
+      await copyTextWithAdapter(formatted, adapter);
       document.getElementById("contact-success")?.classList.remove("hidden");
-      (e.currentTarget as HTMLFormElement).reset();
+      form.reset();
     });
   </script>
 </BaseLayout>

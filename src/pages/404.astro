@@ -1,0 +1,44 @@
+---
+import { SITE_CONFIG } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { buildSimplePageGraph } from "../lib/seo";
+
+const schema = buildSimplePageGraph(SITE_CONFIG, {
+  pageType: "AboutPage",
+  name: "Page Not Found – MSMECodex",
+  path: "/404.html",
+  description: "The requested page could not be found on MSMECodex App Hub.",
+  breadcrumbLabel: "404",
+});
+---
+
+<BaseLayout
+  title="404 – Page Not Found | MSMECodex"
+  description="The requested page could not be found on MSMECodex App Hub."
+  path="/404.html"
+  schema={schema}
+>
+  <section class="pt-40 pb-28 text-center">
+    <div class="container mx-auto px-6 max-w-2xl">
+      <p class="uppercase tracking-widest text-sm font-semibold text-white/85">Error 404</p>
+      <h1 class="my-4 text-5xl md:text-6xl font-extrabold">Page Not Found</h1>
+      <p class="text-lg text-white/90 mb-8">
+        The page you are looking for might have moved or does not exist. Explore our official apps below.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a
+          href="/"
+          class="px-8 py-4 font-bold text-gray-800 bg-white rounded-full shadow-lg hover:scale-105 transition"
+        >
+          Back to Home
+        </a>
+        <a
+          href="/#apps-grid"
+          class="px-7 py-4 font-semibold text-white border border-white/60 rounded-full hover:bg-white/15 transition"
+        >
+          Explore Apps
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { app, doc, docSlug } = Astro.props;
-const path = `/apps/${app.slug}/${docSlug}.html`;
+const path = `/apps/${app.slug}/${docSlug}/`;
 const rootUrl = buildCanonicalUrl(SITE_CONFIG.url, "/");
 const appUrl = buildCanonicalUrl(SITE_CONFIG.url, `/apps/${app.slug}/`);
 const pageUrl = buildCanonicalUrl(SITE_CONFIG.url, path);
@@ -36,13 +36,14 @@ const schema = {
     },
   ],
 };
+const ogImage = app.logoPath.endsWith(".svg") ? SITE_CONFIG.defaultOgImage : app.logoPath;
 ---
 
 <BaseLayout
   title={doc.title}
   description={doc.description}
   path={path}
-  ogImage={app.logoPath}
+  ogImage={ogImage}
   schema={schema}
   ctaLabel={`Download ${app.name}`}
   ctaHref={`/apps/${app.slug}/#downloads`}

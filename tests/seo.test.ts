@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { APPS } from "../src/data/apps";
-import { SITE_CONFIG } from "../src/data/site";
+import { HOME_FAQS, SITE_CONFIG } from "../src/data/site";
 import {
   buildCanonicalUrl,
   buildOrganizationGraph,
@@ -16,12 +16,12 @@ describe("SEO & AEO Schema Builders (SRP & DIP)", () => {
     );
   });
 
-  it("builds Organization, WebSite, and ItemList JSON-LD for the homepage", () => {
-    const graph = buildOrganizationGraph(SITE_CONFIG, APPS);
+  it("builds Organization, WebSite, ItemList, and FAQPage JSON-LD for the homepage", () => {
+    const graph = buildOrganizationGraph(SITE_CONFIG, APPS, HOME_FAQS);
     const items = graph["@graph"] as Array<Record<string, unknown>>;
 
     expect(graph["@context"]).toBe("https://schema.org");
-    expect(items.map((i) => i["@type"])).toEqual(["Organization", "WebSite", "ItemList"]);
+    expect(items.map((i) => i["@type"])).toEqual(["Organization", "WebSite", "ItemList", "FAQPage"]);
 
     const itemList = items[2];
     expect((itemList.itemListElement as Array<unknown>)).toHaveLength(3);

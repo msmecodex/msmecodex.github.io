@@ -1,4 +1,4 @@
-import type { AppDefinition, SimplePageSchemaInput, SiteConfig } from "../types/app";
+import type { AppDefinition, FaqItem, SimplePageSchemaInput, SiteConfig } from "../types/app";
 
 /** Builds a normalized canonical URL without duplicate slashes. */
 export function buildCanonicalUrl(baseUrl: string, path: string): string {
@@ -7,45 +7,61 @@ export function buildCanonicalUrl(baseUrl: string, path: string): string {
   return `${cleanBase}${cleanPath}`;
 }
 
-/** Builds Organization, WebSite, and ItemList JSON-LD for the homepage. */
+/** Builds Organization, WebSite, ItemList, and optional FAQPage JSON-LD for the homepage. */
 export function buildOrganizationGraph(
   site: SiteConfig,
-  apps: readonly AppDefinition[]
+  apps: readonly AppDefinition[],
+  faqs: readonly FaqItem[] = []
 ): Record<string, unknown> {
   const rootUrl = buildCanonicalUrl(site.url, "/");
+  const graph: Array<Record<string, unknown>> = [
+    {
+      "@type": "Organization",
+      "@id": `${rootUrl}#organization`,
+      name: site.name,
+      url: rootUrl,
+      sameAs: [site.officialWebsite],
+      founder: {
+        "@type": "Person",
+        name: site.founderName,
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${rootUrl}#website`,
+      url: rootUrl,
+      name: site.fullTitle,
+      publisher: { "@id": `${rootUrl}#organization` },
+    },
+    {
+      "@type": "ItemList",
+      name: `Official ${site.name} Applications`,
+      itemListElement: apps.map((app, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: app.name,
+        url: buildCanonicalUrl(site.url, `/apps/${app.slug}/`),
+      })),
+    },
+  ];
+
+  if (faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    });
+  }
 
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${rootUrl}#organization`,
-        name: site.name,
-        url: rootUrl,
-        sameAs: [site.officialWebsite],
-        founder: {
-          "@type": "Person",
-          name: site.founderName,
-        },
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${rootUrl}#website`,
-        url: rootUrl,
-        name: site.fullTitle,
-        publisher: { "@id": `${rootUrl}#organization` },
-      },
-      {
-        "@type": "ItemList",
-        name: `Official ${site.name} Applications`,
-        itemListElement: apps.map((app, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: app.name,
-          url: buildCanonicalUrl(site.url, `/apps/${app.slug}/`),
-        })),
-      },
-    ],
+    "@graph": graph,
   };
 }
 
