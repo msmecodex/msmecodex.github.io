@@ -1,0 +1,77 @@
+---
+import type { PlatformDownload } from "../types/app";
+
+interface Props {
+  download: PlatformDownload;
+}
+
+const { download } = Astro.props;
+const isSoon = download.type === "soon";
+---
+
+<div
+  class:list={[
+    "rounded-2xl p-6 flex flex-col justify-between",
+    isSoon
+      ? "shadow-sm border border-dashed border-gray-200 bg-gray-50/70"
+      : "bg-white shadow-md border border-gray-100",
+  ]}
+>
+  <div>
+    <div
+      class:list={[
+        "text-xs font-bold uppercase mb-1",
+        download.type === "playstore"
+          ? "text-pink-600"
+          : download.type === "command"
+            ? "text-orange-500"
+            : "text-gray-400",
+      ]}
+    >
+      {download.os}
+    </div>
+    <h3 class:list={["text-xl font-bold mb-1", isSoon && "text-gray-500"]}>{download.heading}</h3>
+    <p class:list={["text-xs mb-3", isSoon ? "text-gray-400" : "text-gray-500"]}>{download.detail}</p>
+
+    {
+      download.type === "command" && download.command && (
+        <div class="bg-gray-900 text-emerald-300 text-[11px] font-mono rounded-xl px-3 py-2 mb-4 overflow-x-auto whitespace-nowrap select-all">
+          <code>{download.command}</code>
+        </div>
+      )
+    }
+  </div>
+
+  {
+    download.type === "playstore" && download.url && (
+      <a
+        href={download.url}
+        target="_blank"
+        rel="noopener"
+        class="block text-center w-full py-3 rounded-full font-bold gradient text-white shadow btn-glow"
+      >
+        {download.cta}
+      </a>
+    )
+  }
+
+  {
+    download.type === "command" && download.command && (
+      <button
+        type="button"
+        data-copy-command={download.command}
+        class="block text-center w-full py-3 rounded-full font-bold gradient text-white shadow btn-glow cursor-pointer"
+      >
+        {download.cta}
+      </button>
+    )
+  }
+
+  {
+    download.type === "soon" && (
+      <span class="block text-center w-full py-3 rounded-full font-semibold bg-gray-200 text-gray-600">
+        {download.cta}
+      </span>
+    )
+  }
+</div>

@@ -1,0 +1,71 @@
+---
+import { SITE_CONFIG } from "../data/site";
+import type { LegalDocument } from "../data/legal";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { buildCanonicalUrl } from "../lib/seo";
+import type { AppDefinition } from "../types/app";
+
+interface Props {
+  app: AppDefinition;
+  doc: LegalDocument;
+  docSlug: "privacy-policy" | "terms-and-conditions";
+}
+
+const { app, doc, docSlug } = Astro.props;
+const path = `/apps/${app.slug}/${docSlug}.html`;
+const rootUrl = buildCanonicalUrl(SITE_CONFIG.url, "/");
+const appUrl = buildCanonicalUrl(SITE_CONFIG.url, `/apps/${app.slug}/`);
+const pageUrl = buildCanonicalUrl(SITE_CONFIG.url, path);
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      name: doc.heading,
+      url: pageUrl,
+      description: doc.description,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: rootUrl },
+        { "@type": "ListItem", position: 2, name: app.name, item: appUrl },
+        { "@type": "ListItem", position: 3, name: doc.heading, item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={doc.title}
+  description={doc.description}
+  path={path}
+  ogImage={app.logoPath}
+  schema={schema}
+  ctaLabel={`Download ${app.name}`}
+  ctaHref={`/apps/${app.slug}/#downloads`}
+>
+  <section class="pt-36 pb-12 text-center">
+    <div class="container mx-auto px-6 max-w-4xl">
+      <p class="uppercase tracking-widest text-sm font-semibold text-white/90">
+        {app.name} • Legal Documentation
+      </p>
+      <h1 class="my-4 text-4xl md:text-5xl font-bold">{doc.heading}</h1>
+      <p class="text-white/90" set:html={doc.subtitleHtml} />
+    </div>
+  </section>
+
+  <div class="relative -mt-8">
+    <svg viewBox="0 0 1428 174" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#FFFFFF" transform="translate(-4.000000, 76.000000)">
+        <path d="M0.457,34.035 C57.086,53.198 98.208,65.809 123.822,71.865 C181.454,85.495 234.295,90.29 272.033,93.459 C311.355,96.759 396.635,95.801 461.025,91.663 C486.76,90.01 518.727,86.372 556.926,80.752 C595.747,74.596 622.372,70.008 636.799,66.991 C663.913,61.324 712.501,49.503 727.605,46.128 C780.47,34.317 818.839,22.532 856.324,15.904 C922.689,4.169 955.676,2.522 1011.185,0.432 C1060.705,1.477 1097.39,3.129 1121.236,5.387 C1161.703,9.219 1208.621,17.821 1235.4,22.304 C1285.855,30.748 1354.351,47.432 1440.886,72.354 L1441.191,104.352 L1.121,104.031 L0.457,34.035 Z" />
+      </g>
+    </svg>
+  </div>
+
+  <section class="py-16 bg-white text-gray-800">
+    <div class="max-w-4xl mx-auto px-6 space-y-8 text-sm md:text-base leading-relaxed" set:html={doc.bodyHtml} />
+  </section>
+</BaseLayout>

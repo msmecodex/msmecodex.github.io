@@ -1,0 +1,22 @@
+---
+import LegalPage from "../../../components/LegalPage.astro";
+import { APPS } from "../../../data/apps";
+import { LEGAL_DOCS } from "../../../data/legal";
+import type { AppDefinition } from "../../../types/app";
+
+export function getStaticPaths() {
+  return APPS.filter((app) => LEGAL_DOCS[app.slug]).map((app) => ({
+    params: { slug: app.slug },
+    props: { app },
+  }));
+}
+
+interface Props {
+  app: AppDefinition;
+}
+
+const { app } = Astro.props;
+const doc = LEGAL_DOCS[app.slug]["privacy-policy"];
+---
+
+<LegalPage app={app} doc={doc} docSlug="privacy-policy" />

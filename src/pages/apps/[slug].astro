@@ -1,0 +1,151 @@
+---
+import DownloadOptionCard from "../../components/DownloadOptionCard.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import { APPS } from "../../data/apps";
+import { SITE_CONFIG } from "../../data/site";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { buildSoftwareApplicationGraph } from "../../lib/seo";
+import type { AppDefinition } from "../../types/app";
+
+export function getStaticPaths() {
+  return APPS.map((app) => ({
+    params: { slug: app.slug },
+    props: { app },
+  }));
+}
+
+interface Props {
+  app: AppDefinition;
+}
+
+const { app } = Astro.props;
+const playStore = app.downloads.find((d) => d.type === "playstore");
+const brewCommand = app.downloads.find((d) => d.type === "command");
+const schema = buildSoftwareApplicationGraph(SITE_CONFIG, app);
+const gridColsClass = app.downloads.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
+---
+
+<BaseLayout
+  title={app.metaTitle}
+  description={app.metaDescription}
+  path={`/apps/${app.slug}/`}
+  ogImage={app.logoPath}
+  schema={schema}
+  ctaLabel={app.slug === "mobilev" ? `Download ${app.name}` : `Get ${app.name}`}
+  ctaHref="#downloads"
+>
+  <section class="pt-32 pb-10">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-10">
+      <div class="w-full md:w-3/5">
+        <a href="/#apps-grid" class="inline-flex items-center text-sm text-white/85 hover:text-white mb-4">
+          ← Back to All Apps
+        </a>
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-16 h-16 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg">
+            <img src={app.logoPath} alt={`${app.name} Logo`} class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-white/20">
+              {app.category}
+            </span>
+            <span class="ml-2 text-sm text-white/90">{app.versionSummary}</span>
+          </div>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">{app.name}</h1>
+        <p class="text-lg md:text-xl text-white/90 mb-8">{app.heroDescription}</p>
+        <div class="flex flex-wrap gap-4">
+          {
+            playStore?.url && (
+              <a
+                href={playStore.url}
+                target="_blank"
+                rel="noopener"
+                class="px-8 py-4 font-bold text-gray-800 bg-white rounded-full shadow-lg hover:scale-105 transition"
+              >
+                {app.slug === "mobilev-tv" ? "Get on Google Play (TV)" : "Get on Google Play"}
+              </a>
+            )
+          }
+          {
+            brewCommand && (
+              <a
+                href="#downloads"
+                class="px-7 py-4 font-semibold text-white border border-white/60 rounded-full hover:bg-white/15 transition"
+              >
+                Install on macOS (Homebrew)
+              </a>
+            )
+          }
+          {
+            app.companionLink && (
+              <a
+                href={app.companionLink.href}
+                class="px-7 py-4 font-semibold text-white border border-white/60 rounded-full hover:bg-white/15 transition"
+              >
+                {app.companionLink.label}
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <div class="w-full md:w-2/5">
+        <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-3xl p-6 shadow-2xl">
+          <div class="text-xs uppercase tracking-wider text-white/80 mb-3">App Details</div>
+          <ul class="space-y-3 text-sm">
+            {
+              app.specs.map((spec, idx) => (
+                <li
+                  class:list={[
+                    "flex justify-between",
+                    idx < app.specs.length - 1 && "border-b border-white/15 pb-2",
+                  ]}
+                >
+                  <span>{spec.label}</span>
+                  {spec.href ? (
+                    <a href={spec.href} class="underline font-bold">
+                      {spec.value}
+                    </a>
+                  ) : (
+                    <strong>{spec.value}</strong>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="relative -mt-8">
+    <svg viewBox="0 0 1428 174" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#FFFFFF" transform="translate(-4.000000, 76.000000)">
+        <path d="M0.457,34.035 C57.086,53.198 98.208,65.809 123.822,71.865 C181.454,85.495 234.295,90.29 272.033,93.459 C311.355,96.759 396.635,95.801 461.025,91.663 C486.76,90.01 518.727,86.372 556.926,80.752 C595.747,74.596 622.372,70.008 636.799,66.991 C663.913,61.324 712.501,49.503 727.605,46.128 C780.47,34.317 818.839,22.532 856.324,15.904 C922.689,4.169 955.676,2.522 1011.185,0.432 C1060.705,1.477 1097.39,3.129 1121.236,5.387 C1161.703,9.219 1208.621,17.821 1235.4,22.304 C1285.855,30.748 1354.351,47.432 1440.886,72.354 L1441.191,104.352 L1.121,104.031 L0.457,34.035 Z" />
+      </g>
+    </svg>
+  </div>
+
+  <section id="downloads" class="py-16 bg-gray-50 text-gray-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-extrabold text-gray-900 mb-8">Available Platforms</h2>
+      <div class:list={["grid gap-6 mb-16", gridColsClass]}>
+        {app.downloads.map((download) => <DownloadOptionCard download={download} />)}
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-gray-900 mb-6">Key Features</h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-16">
+        {
+          app.features.map((feature) => (
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+              <h3 class="font-bold mb-2">{feature.title}</h3>
+              <p class="text-sm text-gray-600">{feature.description}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <FaqSection faqs={app.faqs} />
+    </div>
+  </section>
+</BaseLayout>

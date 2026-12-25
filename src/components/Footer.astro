@@ -1,0 +1,79 @@
+---
+import { APPS } from "../data/apps";
+import { SITE_CONFIG } from "../data/site";
+---
+
+<footer class="bg-gray-950 text-white">
+  <div class="h-1 bg-gradient-to-r from-pink-500 via-orange-400 to-orange-500"></div>
+  <div class="container mx-auto px-8 py-16">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <div class="inline-block bg-white px-4 py-2 rounded-xl">
+          <img src="/assets/logo.svg" alt="MSMECodex Logo" class="h-10 w-auto" />
+        </div>
+        <p class="mt-4 text-sm text-white/75 max-w-md">
+          MSMECodex builds privacy-first mobile, TV, and desktop apps—including Mobilev, MobilevTv, and TactPDF.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider">Apps</h3>
+        <ul class="space-y-2 text-sm">
+          {
+            APPS.map((app) => (
+              <li>
+                <a href={`/apps/${app.slug}/`} class="footer-link">
+                  {app.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider">Company</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/about/" class="footer-link">About</a></li>
+          <li><a href="/contact/" class="footer-link">Contact</a></li>
+          <li>
+            <a href={SITE_CONFIG.officialWebsite} target="_blank" rel="noopener" class="footer-link">
+              msmecodex.com
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider">App Legal</h3>
+        <ul class="space-y-2 text-sm">
+          {
+            APPS.map((app) => (
+              <li>
+                <a href={`/apps/${app.slug}/privacy-policy.html`} class="footer-link">
+                  {app.name} Privacy
+                </a>{" "}
+                ·{" "}
+                <a href={`/apps/${app.slug}/terms-and-conditions.html`} class="footer-link">
+                  Terms
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="my-10 h-px bg-white/10"></div>
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+      <p class="text-white/60">© 2026 {SITE_CONFIG.name} &amp; {SITE_CONFIG.founderName}. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href={SITE_CONFIG.officialWebsite} target="_blank" rel="noopener" class="footer-link">
+          Official Site
+        </a>
+        <a href="/contact/" class="footer-link">Support</a>
+      </div>
+    </div>
+  </div>
+</footer>

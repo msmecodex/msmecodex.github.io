@@ -1,0 +1,61 @@
+---
+import { SITE_CONFIG } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { buildSimplePageGraph } from "../lib/seo";
+
+const description =
+  "Learn about MSMECodex and our privacy-first, local-first software philosophy behind Mobilev, MobilevTv, and TactPDF.";
+const schema = buildSimplePageGraph(SITE_CONFIG, {
+  pageType: "AboutPage",
+  name: "About MSMECodex",
+  path: "/about/",
+  description,
+  breadcrumbLabel: "About",
+});
+---
+
+<BaseLayout title="About MSMECodex – Mobilev, MobilevTv & TactPDF" description={description} path="/about/" schema={schema}>
+  <section class="pt-36 pb-16 text-center">
+    <div class="container mx-auto px-6 max-w-4xl">
+      <p class="uppercase tracking-widest text-sm font-semibold text-white/90">About MSMECodex</p>
+      <h1 class="my-4 text-4xl md:text-5xl font-bold leading-tight">Building Practical, Privacy-First Apps</h1>
+      <p class="text-lg md:text-xl text-white/90">
+        MSMECodex builds fast, local-first software including Mobilev, MobilevTv, and TactPDF.
+      </p>
+    </div>
+  </section>
+
+  <div class="relative -mt-8">
+    <svg viewBox="0 0 1428 174" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#FFFFFF" transform="translate(-4.000000, 76.000000)">
+        <path d="M0.457,34.035 C57.086,53.198 98.208,65.809 123.822,71.865 C181.454,85.495 234.295,90.29 272.033,93.459 C311.355,96.759 396.635,95.801 461.025,91.663 C486.76,90.01 518.727,86.372 556.926,80.752 C595.747,74.596 622.372,70.008 636.799,66.991 C663.913,61.324 712.501,49.503 727.605,46.128 C780.47,34.317 818.839,22.532 856.324,15.904 C922.689,4.169 955.676,2.522 1011.185,0.432 C1060.705,1.477 1097.39,3.129 1121.236,5.387 C1161.703,9.219 1208.621,17.821 1235.4,22.304 C1285.855,30.748 1354.351,47.432 1440.886,72.354 L1441.191,104.352 L1.121,104.031 L0.457,34.035 Z" />
+      </g>
+    </svg>
+  </div>
+
+  <section class="py-16 bg-white text-gray-900">
+    <div class="max-w-5xl mx-auto px-6 grid gap-10 md:grid-cols-3">
+      <div class="p-8 rounded-2xl bg-gray-50 border border-gray-100">
+        <div class="w-12 h-12 rounded-xl gradient flex items-center justify-center font-bold text-lg mb-4">01</div>
+        <h2 class="text-xl font-bold mb-2">Local-First Design</h2>
+        <p class="text-gray-600 text-sm">
+          Mobilev casts over your local Wi-Fi, and TactPDF processes OCR and PDF edits right on your Android device.
+        </p>
+      </div>
+      <div class="p-8 rounded-2xl bg-gray-50 border border-gray-100">
+        <div class="w-12 h-12 rounded-xl gradient flex items-center justify-center font-bold text-lg mb-4">02</div>
+        <h2 class="text-xl font-bold mb-2">Official Play Store &amp; macOS</h2>
+        <p class="text-gray-600 text-sm">
+          All 3 apps are distributed via Google Play Store, with a dedicated macOS Homebrew Cask for Mobilev.
+        </p>
+      </div>
+      <div class="p-8 rounded-2xl bg-gray-50 border border-gray-100">
+        <div class="w-12 h-12 rounded-xl gradient flex items-center justify-center font-bold text-lg mb-4">03</div>
+        <h2 class="text-xl font-bold mb-2">Continuous Expansion</h2>
+        <p class="text-gray-600 text-sm">
+          We are actively expanding platform support across desktop, mobile, and smart TV ecosystems.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

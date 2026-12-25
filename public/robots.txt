@@ -20,4 +20,4 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
-Sitemap: https://msmecodex.com/sitemap.xml
+Sitemap: https://msmecodex.com/sitemap-index.xml

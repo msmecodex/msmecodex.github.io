@@ -1,0 +1,38 @@
+---
+import { SITE_CONFIG } from "../data/site";
+import { buildCanonicalUrl } from "../lib/seo";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogImage?: string;
+  schema: Record<string, unknown>;
+}
+
+const { title, description, path, ogImage = SITE_CONFIG.defaultOgImage, schema } = Astro.props;
+const canonicalUrl = buildCanonicalUrl(SITE_CONFIG.url, path);
+const ogImageUrl = buildCanonicalUrl(SITE_CONFIG.url, ogImage);
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<link rel="canonical" href={canonicalUrl} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE_CONFIG.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

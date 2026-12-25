@@ -1,0 +1,77 @@
+---
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import SeoHead from "../components/SeoHead.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogImage?: string;
+  schema: Record<string, unknown>;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const { title, description, path, ogImage, schema, ctaLabel, ctaHref } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SeoHead title={title} description={description} path={path} ogImage={ogImage} schema={schema} />
+  </head>
+  <body class="leading-normal tracking-normal text-white gradient">
+    <Navbar activePath={path} ctaLabel={ctaLabel} ctaHref={ctaHref} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import { copyTextWithAdapter, createBrowserClipboardAdapter } from "../lib/clipboard";
+
+      const adapter = createBrowserClipboardAdapter();
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const toggle = document.getElementById("nav-toggle");
+        const nav = document.getElementById("nav-content");
+        toggle?.addEventListener("click", () => nav?.classList.toggle("hidden"));
+
+        const appsToggle = document.getElementById("apps-toggle");
+        const appsMenu = document.getElementById("apps-menu");
+        appsToggle?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          appsMenu?.classList.toggle("hidden");
+        });
+
+        document.addEventListener("click", () => {
+          appsMenu?.classList.add("hidden");
+        });
+
+        document.querySelectorAll("#nav-content a").forEach((link) => {
+          link.addEventListener("click", () => {
+            nav?.classList.add("hidden");
+            appsMenu?.classList.add("hidden");
+          });
+        });
+
+        document.addEventListener("click", async (e) => {
+          const btn = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-copy-command]");
+          if (!btn) return;
+          const cmd = btn.dataset.copyCommand;
+          if (!cmd) return;
+
+          await copyTextWithAdapter(cmd, adapter);
+          const original = btn.dataset.originalLabel || btn.textContent || "Copy";
+          btn.dataset.originalLabel = original;
+          btn.textContent = "Copied ✓";
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 2000);
+        });
+      });
+    </script>
+  </body>
+</html>
