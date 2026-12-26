@@ -1,4 +1,5 @@
 ---
+import { LEGAL_DOCS } from "../data/legal";
 import { APPS } from "../data/apps";
 import { SITE_CONFIG } from "../data/site";
 ---
@@ -12,7 +13,7 @@ import { SITE_CONFIG } from "../data/site";
           <img src="/assets/logo.svg" alt="MSMECodex Logo" class="h-10 w-auto" />
         </div>
         <p class="mt-4 text-sm text-white/75 max-w-md">
-          MSMECodex builds privacy-first mobile, TV, and desktop apps—including Mobilev, MobilevTv, and TactPDF.
+          MSMECodex builds privacy-first mobile, TV, and desktop apps—including Mobilev, MobilevTv, TactPDF, and Floorify 3D.
         </p>
       </div>
 
@@ -48,7 +49,7 @@ import { SITE_CONFIG } from "../data/site";
         <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider">App Legal</h3>
         <ul class="space-y-2 text-sm">
           {
-            APPS.map((app) => (
+            APPS.filter((app) => LEGAL_DOCS[app.slug]).map((app) => (
               <li>
                 <a href={`/apps/${app.slug}/privacy-policy/`} class="footer-link">
                   {app.name} Privacy

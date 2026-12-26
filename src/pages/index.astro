@@ -11,8 +11,8 @@ const schema = buildOrganizationGraph(SITE_CONFIG, APPS, HOME_FAQS);
 ---
 
 <BaseLayout
-  title="MSMECodex – Official Apps: Mobilev, MobilevTv & TactPDF"
-  description="Official MSMECodex app hub. Download Mobilev, MobilevTv, and TactPDF on Google Play Store and macOS."
+  title="MSMECodex – Official Apps: Mobilev, MobilevTv, TactPDF & Floorify 3D"
+  description="Official MSMECodex app hub. Explore Mobilev, MobilevTv, TactPDF and Floorify 3D for Android, TV and macOS."
   path="/"
   schema={schema}
 >
@@ -22,12 +22,11 @@ const schema = buildOrganizationGraph(SITE_CONFIG, APPS, HOME_FAQS);
       <div class="flex flex-col items-start justify-center w-full text-center md:w-1/2 md:text-left">
         <p class="w-full uppercase tracking-widest text-sm font-semibold text-white/90">MSMECodex Official App Hub</p>
         <h1 class="my-4 text-4xl md:text-5xl font-bold leading-tight">
-          Smart Apps Built by MSMECodex — Ready to Download
+          Explore MSMECodex Apps
         </h1>
         <p class="mb-6 text-lg md:text-xl leading-relaxed text-white/90">
-          Explore our official suite of mobile, TV, and desktop apps — <strong>Mobilev</strong>,
-          <strong>MobilevTv</strong>, and <strong>TactPDF</strong>. Get them on Google Play Store, with macOS
-          Homebrew support for Mobilev.
+          Cast media with <strong>Mobilev</strong> and <strong>MobilevTv</strong>, scan documents with
+          <strong>TactPDF</strong> or explore a floor plan in <strong>Floorify 3D</strong>.
         </p>
 
         <div class="w-full max-w-lg mb-6">
@@ -44,7 +43,7 @@ const schema = buildOrganizationGraph(SITE_CONFIG, APPS, HOME_FAQS);
             <input
               id="app-search"
               type="text"
-              placeholder="Search apps (Mobilev, MobilevTv, TactPDF)..."
+              placeholder="Search apps or features..."
               class="w-full text-gray-800 placeholder-gray-400 bg-transparent focus:outline-none text-sm md:text-base"
             />
           </div>
@@ -163,7 +162,7 @@ const schema = buildOrganizationGraph(SITE_CONFIG, APPS, HOME_FAQS);
         </div>
       </div>
 
-      <div class="grid gap-8 md:grid-cols-3">
+      <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
         {
           APPS.map((app) => (
             <div
@@ -207,6 +206,9 @@ const schema = buildOrganizationGraph(SITE_CONFIG, APPS, HOME_FAQS);
                 <a href={`/apps/${app.slug}/`} class="text-sm font-semibold text-pink-600 hover:underline">
                   App Page →
                 </a>
+                {app.downloads.every((d) => d.type === "soon") ? (
+                  <a href={`/apps/${app.slug}/#downloads`} class="text-sm font-semibold text-gray-600">Availability</a>
+                ) : (
                 <button
                   type="button"
                   data-open-modal={app.slug}
@@ -214,6 +216,7 @@ const schema = buildOrganizationGraph(SITE_CONFIG, APPS, HOME_FAQS);
                 >
                   {app.slug === "mobilev" ? "Download" : "Play Store"}
                 </button>
+                )}
               </div>
             </div>
           ))
@@ -268,7 +271,7 @@ const schema = buildOrganizationGraph(SITE_CONFIG, APPS, HOME_FAQS);
       <div class="text-center">
         <div class="mx-auto w-16 h-16 flex items-center justify-center rounded-full gradient text-white text-xl font-bold shadow">01</div>
         <h3 class="mt-6 text-lg font-semibold text-gray-900">Choose Your App</h3>
-        <p class="mt-3 text-sm text-gray-600">Select Mobilev, MobilevTv, or TactPDF from our official app hub.</p>
+        <p class="mt-3 text-sm text-gray-600">Choose an app and check which platforms it supports.</p>
       </div>
       <div class="text-center">
         <div class="mx-auto w-16 h-16 flex items-center justify-center rounded-full gradient text-white text-xl font-bold shadow">02</div>

@@ -24,7 +24,7 @@ describe("SEO & AEO Schema Builders (SRP & DIP)", () => {
     expect(items.map((i) => i["@type"])).toEqual(["Organization", "WebSite", "ItemList", "FAQPage"]);
 
     const itemList = items[2];
-    expect((itemList.itemListElement as Array<unknown>)).toHaveLength(3);
+    expect((itemList.itemListElement as Array<unknown>)).toHaveLength(APPS.length);
   });
 
   it("builds SoftwareApplication, BreadcrumbList, and FAQPage JSON-LD for an app", () => {

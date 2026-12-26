@@ -89,11 +89,11 @@ export function buildSoftwareApplicationGraph(
         ...(playStore?.url ? { installUrl: playStore.url } : {}),
         image: buildCanonicalUrl(site.url, app.logoPath),
         inLanguage: [...app.inLanguage],
-        offers: {
+        ...(playStore ? { offers: {
           "@type": "Offer",
           price: "0",
           priceCurrency: "USD",
-        },
+        } } : {}),
         publisher: {
           "@type": "Organization",
           name: site.name,

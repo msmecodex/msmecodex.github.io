@@ -3,9 +3,9 @@ import { APPS } from "../src/data/apps";
 import { filterApps, findAppBySlug, getSupportedPlatforms } from "../src/lib/catalog";
 
 describe("App Catalog (SRP & OCP)", () => {
-  it("contains all 3 official MSMECodex apps with required metadata", () => {
-    expect(APPS).toHaveLength(3);
-    expect(APPS.map((a) => a.slug)).toEqual(["mobilev", "mobilev-tv", "tactpdf"]);
+  it("contains all 4 official MSMECodex apps with required metadata", () => {
+    expect(APPS).toHaveLength(4);
+    expect(APPS.map((a) => a.slug)).toEqual(["mobilev", "mobilev-tv", "tactpdf", "floorify3d"]);
   });
 
   it("finds an app by slug and returns undefined for unknown slug", () => {
@@ -29,6 +29,7 @@ describe("App Catalog (SRP & OCP)", () => {
     expect(filterApps(APPS, { query: "", platform: "Android" }).map((a) => a.slug)).toEqual([
       "mobilev",
       "tactpdf",
+      "floorify3d",
     ]);
   });
 

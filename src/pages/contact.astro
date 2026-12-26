@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { buildSimplePageGraph } from "../lib/seo";
 
 const description =
-  "Contact the MSMECodex team for Mobilev, MobilevTv, and TactPDF app support, feedback, or platform requests.";
+  "Contact the MSMECodex team for Mobilev, MobilevTv, TactPDF, and Floorify 3D app support, feedback, or platform requests.";
 const schema = buildSimplePageGraph(SITE_CONFIG, {
   pageType: "ContactPage",
   name: "Contact MSMECodex",
@@ -19,7 +19,7 @@ const schema = buildSimplePageGraph(SITE_CONFIG, {
     <div class="container mx-auto px-6 max-w-3xl">
       <p class="uppercase tracking-widest text-sm font-semibold text-white/90">Contact Us</p>
       <h1 class="my-4 text-4xl md:text-5xl font-bold">App Support &amp; Platform Requests</h1>
-      <p class="text-lg text-white/90">Need help with Mobilev, MobilevTv, or TactPDF? Send us a message below.</p>
+      <p class="text-lg text-white/90">Need help with Mobilev, MobilevTv, TactPDF, or Floorify 3D? Send us a message below.</p>
     </div>
   </section>
 
@@ -53,6 +53,7 @@ const schema = buildSimplePageGraph(SITE_CONFIG, {
             <option>Mobilev</option>
             <option>MobilevTv</option>
             <option>TactPDF</option>
+            <option>Floorify 3D</option>
             <option>Custom App / General</option>
           </select>
         </div>

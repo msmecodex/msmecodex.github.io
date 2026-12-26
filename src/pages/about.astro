@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { buildSimplePageGraph } from "../lib/seo";
 
 const description =
-  "Learn about MSMECodex and our privacy-first, local-first software philosophy behind Mobilev, MobilevTv, and TactPDF.";
+  "Learn about MSMECodex and our privacy-first, local-first software philosophy behind Mobilev, MobilevTv, TactPDF, and Floorify 3D.";
 const schema = buildSimplePageGraph(SITE_CONFIG, {
   pageType: "AboutPage",
   name: "About MSMECodex",
@@ -14,13 +14,13 @@ const schema = buildSimplePageGraph(SITE_CONFIG, {
 });
 ---
 
-<BaseLayout title="About MSMECodex – Mobilev, MobilevTv & TactPDF" description={description} path="/about/" schema={schema}>
+<BaseLayout title="About MSMECodex – Mobilev, MobilevTv, TactPDF & Floorify 3D" description={description} path="/about/" schema={schema}>
   <section class="pt-36 pb-16 text-center">
     <div class="container mx-auto px-6 max-w-4xl">
       <p class="uppercase tracking-widest text-sm font-semibold text-white/90">About MSMECodex</p>
       <h1 class="my-4 text-4xl md:text-5xl font-bold leading-tight">Building Practical, Privacy-First Apps</h1>
       <p class="text-lg md:text-xl text-white/90">
-        MSMECodex builds fast, local-first software including Mobilev, MobilevTv, and TactPDF.
+        MSMECodex builds fast, local-first software including Mobilev, MobilevTv, TactPDF, and Floorify 3D.
       </p>
     </div>
   </section>
