@@ -282,9 +282,9 @@ export const APPS: readonly AppDefinition[] = [
   {
     slug: "floorify3d",
     name: "Floorify 3D",
-    packageId: "com.msmecodex.fllorify3d",
-    version: "v1.0.0",
-    versionSummary: "Android preview • v1.0.0",
+    packageId: "com.msmecodex.floorify3d",
+    version: "v1.0.1",
+    versionSummary: "Android • v1.0.1",
     badgeColorClass: "bg-blue-100 text-blue-800",
     category: "Home design",
     applicationCategory: "DesignApplication",
@@ -312,7 +312,7 @@ export const APPS: readonly AppDefinition[] = [
       cta: "Public download pending",
     }],
     features: [
-      { title: "Start with a drawing", description: "Import a floor plan image or a CAD drawing saved as a PDF. Floorify builds a 3D model on your phone." },
+      { title: "Start with a drawing", description: "Import a floor plan image or a CAD drawing saved as a PDF. Use optional Offline AI to detect walls, openings, stairs, and symbols on-device." },
       { title: "Check the layout", description: "Pinch to zoom, rotate around the walls or switch to an isometric or top-down view." },
       { title: "Try different finishes", description: "Move the wall height slider and change the floor color to compare how the rooms look." },
       { title: "Review together", description: "Cast the view to a compatible TV, send a plan link or export the model for another 3D tool." },

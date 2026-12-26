@@ -2,7 +2,10 @@
   "relation": ["delegate_permission/common.handle_all_urls"],
   "target": {
     "namespace": "android_app",
-    "package_name": "com.msmecodex.fllorify3d",
-    "sha256_cert_fingerprints": ["8C:DD:0E:17:66:24:AF:E4:EF:D2:32:24:B6:43:16:39:8A:0F:99:1F:F2:EA:F6:D8:AE:DB:A4:A9:71:A3:88:4A"]
+    "package_name": "com.msmecodex.floorify3d",
+    "sha256_cert_fingerprints": [
+      "A0:E0:13:CA:28:7D:BE:02:8C:C2:16:E5:03:FF:DA:BF:A2:89:A5:5C:21:9E:08:C5:42:BA:79:FD:DC:47:BF:EE",
+      "8C:DD:0E:17:66:24:AF:E4:EF:D2:32:24:B6:43:16:39:8A:0F:99:1F:F2:EA:F6:D8:AE:DB:A4:A9:71:A3:88:4A"
+    ]
   }
 }]
