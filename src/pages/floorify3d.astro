@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>Open a shared plan | Floorify 3D</title>
+    <style>
+      body { margin:0; display:grid; place-items:center; min-height:100svh; color:#122942; background:#eff5fa; font:17px/1.55 system-ui,sans-serif }
+      main { margin:18px; padding:clamp(24px,6vw,46px); max-width:390px; border-radius:24px; background:white; box-shadow:0 12px 48px #16365a12 }
+      svg { vertical-align:middle; margin-right:8px }
+      h1 { font-size:32px; line-height:1.15; letter-spacing:-1px; margin:32px 0 12px }
+      p { color:#476078 }
+      a { display:block; text-align:center; padding:14px; color:white; background:#1555c5; border-radius:12px; font-weight:650; text-decoration:none; margin:24px 0 16px }
+      small { display:block; color:#526478 }
+    </style>
+  </head>
+  <body>
+    <main>
+      <strong><svg width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="#1555c5" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 16 2l14 8v16l-14 8L2 26ZM2 10l14 8 14-8M16 18v16M9 6l14 8v8"/></svg>Floorify 3D</strong>
+      <h1>View your floor plan</h1>
+      <p id="info">Open this page on an Android phone with Floorify 3D installed.</p>
+      <a id="open" href="floorify3d://view">Open in Floorify 3D</a>
+      <small>If the app doesn’t open, try this link in Chrome and check that Floorify 3D is installed.</small>
+    </main>
+    <script is:inline src="/floorify3d-link.js" defer></script>
+  </body>
+</html>

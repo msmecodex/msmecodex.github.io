@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.msmecodex.fllorify3d",
+    "sha256_cert_fingerprints": ["8C:DD:0E:17:66:24:AF:E4:EF:D2:32:24:B6:43:16:39:8A:0F:99:1F:F2:EA:F6:D8:AE:DB:A4:A9:71:A3:88:4A"]
+  }
+}]
