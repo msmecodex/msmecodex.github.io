@@ -1,22 +1,12 @@
 ---
-import { SITE_CONFIG } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { buildSimplePageGraph } from "../lib/seo";
-
-const schema = buildSimplePageGraph(SITE_CONFIG, {
-  pageType: "AboutPage",
-  name: "Page Not Found – MSMECodex",
-  path: "/404.html",
-  description: "The requested page could not be found on MSMECodex App Hub.",
-  breadcrumbLabel: "404",
-});
 ---
 
 <BaseLayout
   title="404 – Page Not Found | MSMECodex"
   description="The requested page could not be found on MSMECodex App Hub."
   path="/404.html"
-  schema={schema}
+  noindex
 >
   <section class="pt-40 pb-28 text-center">
     <div class="container mx-auto px-6 max-w-2xl">

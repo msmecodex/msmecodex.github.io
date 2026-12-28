@@ -17,9 +17,9 @@ export const APPS: readonly AppDefinition[] = [
       "Cast local videos, music, photos, and PDF documents directly to Android TV or Google TV over local Wi-Fi with QR pairing, subtitles & play queue.",
     heroDescription:
       "Cast local videos, music, photos, and PDF documents directly to Android TV or Google TV over your local Wi-Fi network. Local files stay on your network—no cloud uploads.",
-    metaTitle: "Mobilev (v2.0.0) – Play Store & macOS Homebrew | MSMECodex",
+    metaTitle: "Mobilev – Cast from Android or Mac to TV | MSMECodex",
     metaDescription:
-      "Install Mobilev on Google Play Store or macOS via Homebrew (brew install --cask msmecodex/tap/mobilev). Cast local videos, music, photos, and PDFs to Android TV or Google TV.",
+      "Cast videos, music, photos and PDFs from Android or macOS to Android TV or Google TV over Wi-Fi. Get Mobilev on Google Play or via Homebrew.",
     platforms: ["Android", "macOS"],
     platformBadges: [
       { label: "Play Store (Android)", variant: "neutral" },
@@ -116,7 +116,7 @@ export const APPS: readonly AppDefinition[] = [
       "The TV receiver for Android TV & Google TV. Auto-discovers Mobilev via mDNS, displays QR/PIN pairing, and plays cast media smoothly with Media3.",
     heroDescription:
       "The official big-screen TV receiver for Mobilev. Automatically discovers your phone or Mac on local Wi-Fi via mDNS, displays QR/PIN pairing, and plays videos, music, photos, and PDFs smoothly.",
-    metaTitle: "MobilevTv (v2.0.0) – Android TV Play Store | MSMECodex",
+    metaTitle: "MobilevTv – Casting Receiver for Android TV | MSMECodex",
     metaDescription:
       "Download MobilevTv on Google Play Store for Android TV and Google TV. Companion receiver for Mobilev local media casting.",
     platforms: ["Android TV"],
@@ -205,7 +205,7 @@ export const APPS: readonly AppDefinition[] = [
       "Offline-first PDF scanner, reader, and editor for Android 8.0+. Includes on-device English & Hindi OCR, merge/split, stamps, and passport photo studio.",
     heroDescription:
       "Offline-first PDF scanner, reader, and editor for Android. Scanning, English & Hindi OCR, page organization, stamps, and PDF processing run 100% on-device with no account required.",
-    metaTitle: "TactPDF (v0.6.0) – Android Play Store | MSMECodex",
+    metaTitle: "TactPDF – Offline PDF Scanner & OCR for Android | MSMECodex",
     metaDescription:
       "Download TactPDF on Google Play Store. Offline-first PDF scanner, reader, English & Hindi OCR, and document editor for Android 8.0+.",
     platforms: ["Android"],

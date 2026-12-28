@@ -23,6 +23,10 @@ describe("SEO & AEO Schema Builders (SRP & DIP)", () => {
     expect(graph["@context"]).toBe("https://schema.org");
     expect(items.map((i) => i["@type"])).toEqual(["Organization", "WebSite", "ItemList", "FAQPage"]);
 
+    expect(items[0].logo).toBe("https://msmecodex.com/assets/logo.svg");
+    expect(items[1].name).toBe("MSMECodex");
+    expect(items[1].publisher).toEqual({ "@id": items[0]["@id"] });
+
     const itemList = items[2];
     expect((itemList.itemListElement as Array<unknown>)).toHaveLength(APPS.length);
   });
@@ -39,6 +43,7 @@ describe("SEO & AEO Schema Builders (SRP & DIP)", () => {
     ]);
 
     const software = items[0];
+    expect(software.publisher).toMatchObject({ "@id": "https://msmecodex.com/#organization" });
     expect(software.name).toBe("TactPDF");
     expect(software.alternateName).toBe("com.msmecodex.tactpdf");
     expect(software.inLanguage).toEqual(["en", "hi"]);

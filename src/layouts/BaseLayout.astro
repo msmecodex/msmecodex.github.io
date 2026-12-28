@@ -9,18 +9,19 @@ interface Props {
   description: string;
   path: string;
   ogImage?: string;
-  schema: Record<string, unknown>;
+  schema?: Record<string, unknown>;
+  noindex?: boolean;
   ctaLabel?: string;
   ctaHref?: string;
 }
 
-const { title, description, path, ogImage, schema, ctaLabel, ctaHref } = Astro.props;
+const { title, description, path, ogImage, schema, noindex, ctaLabel, ctaHref } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <SeoHead title={title} description={description} path={path} ogImage={ogImage} schema={schema} />
+    <SeoHead title={title} description={description} path={path} ogImage={ogImage} schema={schema} noindex={noindex} />
   </head>
   <body class="leading-normal tracking-normal text-white gradient">
     <Navbar activePath={path} ctaLabel={ctaLabel} ctaHref={ctaHref} />

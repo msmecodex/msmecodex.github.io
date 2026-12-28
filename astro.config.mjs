@@ -28,7 +28,11 @@ function legalHtmlAliasIntegration() {
 
 export default defineConfig({
   site: "https://msmecodex.com",
-  integrations: [sitemap(), legalHtmlAliasIntegration()],
+  integrations: [
+    // The shared plan opener is noindex. Keep the public app page in the sitemap.
+    sitemap({ filter: (url) => new URL(url).pathname !== "/floorify3d/" }),
+    legalHtmlAliasIntegration(),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

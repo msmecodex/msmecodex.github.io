@@ -20,7 +20,7 @@ export function buildOrganizationGraph(
       "@id": `${rootUrl}#organization`,
       name: site.name,
       url: rootUrl,
-      sameAs: [site.officialWebsite],
+      logo: buildCanonicalUrl(site.url, "/assets/logo.svg"),
       founder: {
         "@type": "Person",
         name: site.founderName,
@@ -30,7 +30,7 @@ export function buildOrganizationGraph(
       "@type": "WebSite",
       "@id": `${rootUrl}#website`,
       url: rootUrl,
-      name: site.fullTitle,
+      name: site.name,
       publisher: { "@id": `${rootUrl}#organization` },
     },
     {
@@ -95,6 +95,7 @@ export function buildSoftwareApplicationGraph(
           priceCurrency: "USD",
         } } : {}),
         publisher: {
+          "@id": `${rootUrl}#organization`,
           "@type": "Organization",
           name: site.name,
           url: rootUrl,
@@ -138,6 +139,8 @@ export function buildSimplePageGraph(
         name: input.name,
         url: pageUrl,
         description: input.description,
+        isPartOf: { "@id": `${rootUrl}#website` },
+        about: { "@id": `${rootUrl}#organization` },
       },
       {
         "@type": "BreadcrumbList",

@@ -53,7 +53,6 @@ export interface AppDefinition {
 
 export interface SiteConfig {
   readonly name: string;
-  readonly fullTitle: string;
   readonly url: string;
   readonly officialWebsite: string;
   readonly founderName: string;

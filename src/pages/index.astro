@@ -11,8 +11,8 @@ const schema = buildOrganizationGraph(SITE_CONFIG, APPS, HOME_FAQS);
 ---
 
 <BaseLayout
-  title="MSMECodex – Official Apps: Mobilev, MobilevTv, TactPDF & Floorify 3D"
-  description="Official MSMECodex app hub. Explore Mobilev, MobilevTv, TactPDF and Floorify 3D for Android, TV and macOS."
+  title="MSMECodex | Apps for Android, Android TV & macOS"
+  description="Explore official MSMECodex apps. Cast media with Mobilev and MobilevTv, scan PDFs with TactPDF, and preview 3D floor plans with Floorify 3D."
   path="/"
   schema={schema}
 >
@@ -20,9 +20,9 @@ const schema = buildOrganizationGraph(SITE_CONFIG, APPS, HOME_FAQS);
   <section class="pt-32 pb-8">
     <div class="container flex flex-col flex-wrap items-center px-6 mx-auto md:flex-row">
       <div class="flex flex-col items-start justify-center w-full text-center md:w-1/2 md:text-left">
-        <p class="w-full uppercase tracking-widest text-sm font-semibold text-white/90">MSMECodex Official App Hub</p>
+        <p class="w-full uppercase tracking-widest text-sm font-semibold text-white/90">Android · Android TV · macOS</p>
         <h1 class="my-4 text-4xl md:text-5xl font-bold leading-tight">
-          Explore MSMECodex Apps
+          {SITE_CONFIG.name} Apps
         </h1>
         <p class="mb-6 text-lg md:text-xl leading-relaxed text-white/90">
           Cast media with <strong>Mobilev</strong> and <strong>MobilevTv</strong>, scan documents with
@@ -134,7 +134,7 @@ const schema = buildOrganizationGraph(SITE_CONFIG, APPS, HOME_FAQS);
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
           <div class="flex items-center gap-3">
-            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Our Official Applications</h2>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Official Apps from {SITE_CONFIG.name}</h2>
             <span class="px-3 py-1 text-xs font-bold rounded-full bg-pink-100 text-pink-600">{APPS.length} Apps</span>
           </div>
           <p class="mt-2 text-gray-600">

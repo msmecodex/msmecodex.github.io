@@ -7,10 +7,11 @@ interface Props {
   description: string;
   path: string;
   ogImage?: string;
-  schema: Record<string, unknown>;
+  schema?: Record<string, unknown>;
+  noindex?: boolean;
 }
 
-const { title, description, path, ogImage = SITE_CONFIG.defaultOgImage, schema } = Astro.props;
+const { title, description, path, ogImage = SITE_CONFIG.defaultOgImage, schema, noindex } = Astro.props;
 const canonicalUrl = buildCanonicalUrl(SITE_CONFIG.url, path);
 const ogImageUrl = buildCanonicalUrl(SITE_CONFIG.url, ogImage);
 ---
@@ -20,7 +21,7 @@ const ogImageUrl = buildCanonicalUrl(SITE_CONFIG.url, ogImage);
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta name="robots" content={noindex ? "noindex" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
 <link rel="canonical" href={canonicalUrl} />
 
 <meta property="og:type" content="website" />
@@ -35,4 +36,4 @@ const ogImageUrl = buildCanonicalUrl(SITE_CONFIG.url, ogImage);
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
 
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
