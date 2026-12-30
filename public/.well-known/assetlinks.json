@@ -1,11 +1,19 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.msmecodex.floorify3d",
-    "sha256_cert_fingerprints": [
-      "A0:E0:13:CA:28:7D:BE:02:8C:C2:16:E5:03:FF:DA:BF:A2:89:A5:5C:21:9E:08:C5:42:BA:79:FD:DC:47:BF:EE",
-      "8C:DD:0E:17:66:24:AF:E4:EF:D2:32:24:B6:43:16:39:8A:0F:99:1F:F2:EA:F6:D8:AE:DB:A4:A9:71:A3:88:4A"
-    ]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.msmecodex.floorify3d",
+      "sha256_cert_fingerprints": [
+        "A0:E0:13:CA:28:7D:BE:02:8C:C2:16:E5:03:FF:DA:BF:A2:89:A5:5C:21:9E:08:C5:42:BA:79:FD:DC:47:BF:EE",
+        "8C:DD:0E:17:66:24:AF:E4:EF:D2:32:24:B6:43:16:39:8A:0F:99:1F:F2:EA:F6:D8:AE:DB:A4:A9:71:A3:88:4A",
+        "47:12:CF:F8:A0:50:0D:99:C3:D0:55:71:91:53:EA:D6:DB:CB:60:9C:78:83:ED:2D:54:7A:74:5D:28:92:55:8B",
+        "EA:DF:CD:40:96:F9:70:11:F9:D1:38:1B:6C:77:C6:52:8A:23:6D:87:4D:3C:E6:46:40:58:C6:5F:47:67:B3:8F",
+        "AB:A0:85:1E:6D:7B:C4:96:21:4C:EC:A5:C7:26:7A:A6:1B:8F:68:20:E7:C5:75:2E:FE:82:F5:0F:68:1E:AC:B0"
+      ]
+    }
   }
-}]
+]
