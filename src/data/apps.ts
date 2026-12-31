@@ -5,8 +5,8 @@ export const APPS: readonly AppDefinition[] = [
     slug: "mobilev",
     name: "Mobilev",
     packageId: "com.msmecodex.mobilev_sender",
-    version: "v2.0.0",
-    versionSummary: "v2.0.0 (Android) • v2.0.2 (macOS Homebrew)",
+    version: "v2.1.1",
+    versionSummary: "v2.1.1 (Android) • v2.1.1 (macOS Homebrew)",
     badgeColorClass: "bg-pink-50 text-pink-600",
     category: "Media Casting",
     applicationCategory: "MultimediaApplication",
@@ -27,16 +27,16 @@ export const APPS: readonly AppDefinition[] = [
     ],
     specs: [
       { label: "Android Package", value: "com.msmecodex.mobilev_sender" },
-      { label: "Android Version", value: "v2.0.0" },
-      { label: "macOS Installer", value: "v2.0.2 (Homebrew Cask)" },
-      { label: "Companion TV App", value: "MobilevTv →", href: "/apps/mobilev-tv/" },
+      { label: "Android Version", value: "v2.1.1" },
+      { label: "macOS Installer", value: "v2.1.1 (Homebrew Cask)" },
+      { label: "Companion TV App", value: "Mobilev TV →", href: "/apps/mobilev-tv/" },
       { label: "Languages", value: "20 Languages ✓" },
     ],
     downloads: [
       {
         os: "Android",
         heading: "Google Play Store",
-        detail: "v2.0.0 • com.msmecodex.mobilev_sender",
+        detail: "v2.1.1 • com.msmecodex.mobilev_sender",
         type: "playstore",
         url: "https://play.google.com/store/apps/details?id=com.msmecodex.mobilev_sender",
         cta: "Open Play Store",
@@ -44,7 +44,7 @@ export const APPS: readonly AppDefinition[] = [
       {
         os: "macOS",
         heading: "Homebrew Cask",
-        detail: "v2.0.2 • Run in Terminal",
+        detail: "v2.1.1 • Run in Terminal",
         type: "command",
         command: "brew install --cask msmecodex/tap/mobilev",
         cta: "Copy Command",
@@ -81,17 +81,17 @@ export const APPS: readonly AppDefinition[] = [
       {
         question: "How does Mobilev cast media to Android TV without cloud uploads?",
         answer:
-          "Mobilev streams local videos, music, photos, and PDFs directly over your local Wi-Fi network to the MobilevTv receiver app, so your files never leave your network.",
+          "Mobilev streams local videos, music, photos, and PDFs directly over your local Wi-Fi network to the Mobilev TV receiver app, so your files never leave your network.",
       },
       {
         question: "Which platforms support Mobilev?",
         answer:
-          "Mobilev is available on Android via Google Play Store (v2.0.0, com.msmecodex.mobilev_sender) and on macOS via Homebrew Cask (v2.0.2): brew install --cask msmecodex/tap/mobilev.",
+          "Mobilev is available on Android via Google Play Store (v2.1.1, com.msmecodex.mobilev_sender) and on macOS via Homebrew Cask (v2.1.1): brew install --cask msmecodex/tap/mobilev.",
       },
       {
         question: "How do I pair Mobilev with my TV?",
         answer:
-          "Install MobilevTv on your Android TV or Google TV, then scan the on-screen QR code or enter the TV IP address and 6-digit PIN from Mobilev on your phone or Mac.",
+          "Install Mobilev TV on your Android TV or Google TV, then scan the on-screen QR code or enter the TV IP address and 6-digit PIN from Mobilev on your phone or Mac.",
       },
       {
         question: "Does Mobilev support subtitles and playback speed controls?",
@@ -102,10 +102,10 @@ export const APPS: readonly AppDefinition[] = [
   },
   {
     slug: "mobilev-tv",
-    name: "MobilevTv",
+    name: "Mobilev TV",
     packageId: "com.msmecodex.mobilev_tv",
-    version: "v2.0.0",
-    versionSummary: "v2.0.0 • Android TV & Google TV",
+    version: "v2.1.1",
+    versionSummary: "v2.1.1 • Android TV & Google TV",
     badgeColorClass: "bg-orange-50 text-orange-600",
     category: "Android TV Receiver",
     applicationCategory: "MultimediaApplication",
@@ -116,15 +116,15 @@ export const APPS: readonly AppDefinition[] = [
       "The TV receiver for Android TV & Google TV. Auto-discovers Mobilev via mDNS, displays QR/PIN pairing, and plays cast media smoothly with Media3.",
     heroDescription:
       "The official big-screen TV receiver for Mobilev. Automatically discovers your phone or Mac on local Wi-Fi via mDNS, displays QR/PIN pairing, and plays videos, music, photos, and PDFs smoothly.",
-    metaTitle: "MobilevTv – Casting Receiver for Android TV | MSMECodex",
+    metaTitle: "Mobilev TV – Casting Receiver for Android TV | MSMECodex",
     metaDescription:
-      "Download MobilevTv on Google Play Store for Android TV and Google TV. Companion receiver for Mobilev local media casting.",
+      "Download Mobilev TV on Google Play Store for Android TV and Google TV. Companion receiver for Mobilev local media casting.",
     platforms: ["Android TV"],
     platformBadges: [{ label: "Play Store (Android TV)", variant: "neutral" }],
     companionLink: { label: "Need Sender? Get Mobilev →", href: "/apps/mobilev/" },
     specs: [
       { label: "TV Package", value: "com.msmecodex.mobilev_tv" },
-      { label: "Version", value: "v2.0.0" },
+      { label: "Version", value: "v2.1.1" },
       { label: "Platform", value: "Android TV & Google TV" },
       { label: "Discovery", value: "mDNS + WSS + HTTPS" },
       { label: "Sender App", value: "Mobilev →", href: "/apps/mobilev/" },
@@ -133,7 +133,7 @@ export const APPS: readonly AppDefinition[] = [
       {
         os: "Android TV / Google TV",
         heading: "Google Play Store",
-        detail: "v2.0.0 • com.msmecodex.mobilev_tv",
+        detail: "v2.1.1 • com.msmecodex.mobilev_tv",
         type: "playstore",
         url: "https://play.google.com/store/apps/details?id=com.msmecodex.mobilev_tv",
         cta: "Open Play Store",
@@ -168,24 +168,24 @@ export const APPS: readonly AppDefinition[] = [
     ],
     faqs: [
       {
-        question: "What is MobilevTv used for?",
+        question: "What is Mobilev TV used for?",
         answer:
-          "MobilevTv is the official Android TV and Google TV receiver app for Mobilev. It receives and plays local videos, music, photos, and PDFs cast from your Android phone or Mac over local Wi-Fi.",
+          "Mobilev TV is the official Android TV and Google TV receiver app for Mobilev. It receives and plays local videos, music, photos, and PDFs cast from your Android phone or Mac over local Wi-Fi.",
       },
       {
-        question: "How does MobilevTv discover my phone or Mac?",
+        question: "How does Mobilev TV discover my phone or Mac?",
         answer:
-          "MobilevTv uses mDNS for instant automatic discovery on your local Wi-Fi network, so you do not need manual IP configuration.",
+          "Mobilev TV uses mDNS for instant automatic discovery on your local Wi-Fi network, so you do not need manual IP configuration.",
       },
       {
-        question: "Is casting to MobilevTv secure?",
+        question: "Is casting to Mobilev TV secure?",
         answer:
-          "Yes. MobilevTv uses authenticated WebSocket (WSS) and HTTPS with QR code and 6-digit PIN pairing so only authorized devices can cast to your TV.",
+          "Yes. Mobilev TV uses authenticated WebSocket (WSS) and HTTPS with QR code and 6-digit PIN pairing so only authorized devices can cast to your TV.",
       },
       {
-        question: "Which TV platforms are supported by MobilevTv?",
+        question: "Which TV platforms are supported by Mobilev TV?",
         answer:
-          "MobilevTv (v2.0.0, com.msmecodex.mobilev_tv) is available on Google Play Store for Android TV and Google TV. Samsung Tizen, LG webOS, and Apple TV are on the roadmap.",
+          "Mobilev TV (v2.1.1, com.msmecodex.mobilev_tv) is available on Google Play Store for Android TV and Google TV. Samsung Tizen, LG webOS, and Apple TV are on the roadmap.",
       },
     ],
   },
