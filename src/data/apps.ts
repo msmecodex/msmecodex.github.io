@@ -193,8 +193,8 @@ export const APPS: readonly AppDefinition[] = [
     slug: "tactpdf",
     name: "TactPDF",
     packageId: "com.msmecodex.tactpdf",
-    version: "v0.6.0",
-    versionSummary: "v0.6.0 • Android 8.0+",
+    version: "v1.0.0",
+    versionSummary: "v1.0.0 • Android 8.0+",
     badgeColorClass: "bg-purple-50 text-purple-600",
     category: "PDF & Document Tools",
     applicationCategory: "ProductivityApplication",
@@ -212,7 +212,7 @@ export const APPS: readonly AppDefinition[] = [
     platformBadges: [{ label: "Play Store (Android)", variant: "neutral" }],
     specs: [
       { label: "Android Package", value: "com.msmecodex.tactpdf" },
-      { label: "Version", value: "v0.6.0" },
+      { label: "Version", value: "v1.0.0" },
       { label: "Requirement", value: "Android 8.0+" },
       { label: "On-Device OCR", value: "English & Hindi ✓" },
       { label: "Offline Workspaces", value: "No Account Needed ✓" },
@@ -221,7 +221,7 @@ export const APPS: readonly AppDefinition[] = [
       {
         os: "Android 8.0+",
         heading: "Google Play Store",
-        detail: "v0.6.0 • com.msmecodex.tactpdf",
+        detail: "v1.0.0 • com.msmecodex.tactpdf",
         type: "playstore",
         url: "https://play.google.com/store/apps/details?id=com.msmecodex.tactpdf",
         cta: "Open Play Store",
@@ -275,7 +275,7 @@ export const APPS: readonly AppDefinition[] = [
       {
         question: "What Android version is required for TactPDF?",
         answer:
-          "TactPDF (v0.6.0, com.msmecodex.tactpdf) requires Android 8.0 or higher and is available on the Google Play Store.",
+          "TactPDF (v1.0.0, com.msmecodex.tactpdf) requires Android 8.0 or higher and is available on the Google Play Store.",
       },
     ],
   },
