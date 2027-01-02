@@ -19,37 +19,38 @@ const schema = buildSimplePageGraph(SITE_CONFIG, {
     <div class="container mx-auto px-6 max-w-3xl">
       <p class="uppercase tracking-widest text-sm font-semibold text-white/90">Contact Us</p>
       <h1 class="my-4 text-4xl md:text-5xl font-bold">App Support &amp; Platform Requests</h1>
-      <p class="text-lg text-white/90">Need help with Mobilev, Mobilev TV, TactPDF, or Floorify 3D? Send us a message below.</p>
+      <p class="text-lg text-white/90">Need help with Mobilev, Mobilev TV, TactPDF, or Floorify 3D? Email {SITE_CONFIG.founderName} at <a class="underline font-bold break-all" href={`mailto:${SITE_CONFIG.supportEmail}`}>{SITE_CONFIG.supportEmail}</a>.</p>
     </div>
   </section>
 
   <section class="py-16 bg-gray-50 text-gray-900">
     <div class="max-w-2xl mx-auto px-6">
       <form
-        id="contact-form"
+        id="contact-form" data-email={SITE_CONFIG.supportEmail}
         class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 space-y-5"
       >
+        <p class="text-sm text-gray-600">Prepare your message here, then send it from your email app. You can also copy it into webmail.</p>
         <div>
-          <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name</label>
+          <label for="name" class="block text-sm font-semibold text-gray-700 mb-1">Full Name</label>
           <input
-            type="text"
+            type="text" id="name"
             required
             placeholder="Your name"
             class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pink-500 focus:outline-none"
           />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+          <label for="email" class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
           <input
-            type="email"
+            type="email" id="email"
             required
             placeholder="you@company.com"
             class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pink-500 focus:outline-none"
           />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-gray-700 mb-1">Application</label>
-          <select class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pink-500 focus:outline-none">
+          <label for="app" class="block text-sm font-semibold text-gray-700 mb-1">Application</label>
+          <select id="app" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pink-500 focus:outline-none">
             <option>Mobilev</option>
             <option>Mobilev TV</option>
             <option>TactPDF</option>
@@ -58,8 +59,8 @@ const schema = buildSimplePageGraph(SITE_CONFIG, {
           </select>
         </div>
         <div>
-          <label class="block text-sm font-semibold text-gray-700 mb-1">Message</label>
-          <textarea
+          <label for="message" class="block text-sm font-semibold text-gray-700 mb-1">Message</label>
+          <textarea id="message"
             rows="4"
             required
             placeholder="How can we help?"
@@ -70,15 +71,18 @@ const schema = buildSimplePageGraph(SITE_CONFIG, {
           type="submit"
           class="w-full py-3.5 rounded-full font-bold gradient text-white shadow btn-glow transition cursor-pointer"
         >
+          Open Email Draft
+        </button>
+        <button type="submit" value="copy" class="w-full py-3 rounded-full font-bold border border-gray-300 cursor-pointer">
           Copy Support Message
         </button>
-        <div id="contact-success" class="hidden p-4 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-medium space-y-1">
+        <div role="status" id="contact-success" class="hidden p-4 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-medium space-y-1">
           <p>Your support message has been copied to your clipboard.</p>
           <p class="text-xs text-emerald-700">
-            Paste it when reaching out via the developer contact listed on our <a href="/#apps-grid" class="underline font-bold">Google Play app pages</a>. Your form text has been preserved.
+            Paste it into an email to {SITE_CONFIG.supportEmail} and send it from your inbox.
           </p>
         </div>
-        <div id="contact-error" class="hidden p-4 rounded-xl bg-amber-50 text-amber-900 text-sm font-medium">
+        <div role="alert" id="contact-error" class="hidden p-4 rounded-xl bg-amber-50 text-amber-900 text-sm font-medium">
           Could not copy automatically. Please select and copy your message from the form above.
         </div>
       </form>
@@ -104,6 +108,11 @@ const schema = buildSimplePageGraph(SITE_CONFIG, {
       const message = (form.querySelector("textarea") as HTMLTextAreaElement)?.value || "";
 
       const formatted = `App: ${app}\nName: ${name}\nEmail: ${email}\nMessage: ${message}`;
+      if ((e as SubmitEvent).submitter?.getAttribute("value") !== "copy") {
+        const subject = encodeURIComponent(app + " support");
+        location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${encodeURIComponent(formatted)}`;
+        return;
+      }
       const copied = await copyTextWithAdapter(formatted, adapter);
       if (copied) {
         successBanner?.classList.remove("hidden");

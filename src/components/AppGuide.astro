@@ -1,0 +1,22 @@
+---
+import { guides } from "../data/guides";
+interface Props { slug: keyof typeof guides }
+const { slug } = Astro.props;
+const guide = guides[slug];
+---
+<section id="guide" class="mb-16 grid gap-8 items-center lg:grid-cols-2 bg-white rounded-2xl border border-gray-100 p-6 md:p-10">
+  <div>
+    <h2 class="text-2xl font-extrabold mb-4">{guide.title}</h2>
+    <p class="leading-relaxed">{guide.answer}</p>
+    <ol class="my-5 pl-5 list-decimal space-y-3 text-gray-700 marker:font-bold marker:text-pink-700">
+      {guide.steps.map(step => <li class="pl-1">{step}</li>)}
+    </ol>
+    <p class="text-sm text-gray-600">{guide.tip}</p>
+    <a class="inline-block mt-5 text-pink-700 font-semibold underline" href="/contact/">Get help from the developer</a>
+  </div>
+  <div class="flex items-center justify-center gap-3 min-w-0">
+    {slug === "floorify3d" && <img src="/assets/guides/plan.webp" width="264" height="592" loading="lazy" alt="Original 2D plan in Floorify 3D" class="w-[47%] h-auto" />}
+    <img src={`/assets/guides/${slug}.webp`} width={guide.width} height="592" alt={guide.alt} loading="lazy"
+      class:list={["rounded-xl shadow-md h-auto", slug === "floorify3d" ? "w-[47%]" : "max-w-full"]} />
+  </div>
+</section>

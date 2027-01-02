@@ -21,6 +21,12 @@ export function buildOrganizationGraph(
       name: site.name,
       url: rootUrl,
       logo: buildCanonicalUrl(site.url, "/assets/logo.svg"),
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: site.supportEmail,
+        url: buildCanonicalUrl(site.url, "/contact/"),
+      },
       founder: {
         "@type": "Person",
         name: site.founderName,
@@ -80,7 +86,10 @@ export function buildSoftwareApplicationGraph(
       {
         "@type": "SoftwareApplication",
         name: app.name,
+        "@id": appUrl + "#software",
+        identifier: app.packageId,
         alternateName: app.packageId,
+        screenshot: buildCanonicalUrl(site.url, `/assets/guides/${app.slug}.webp`),
         applicationCategory: app.applicationCategory,
         operatingSystem: app.operatingSystem,
         softwareVersion: app.version.replace(/^v/, ""),

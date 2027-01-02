@@ -4,6 +4,7 @@ export const SITE_CONFIG: SiteConfig = {
   name: "MSMECodex",
   url: "https://msmecodex.com",
   officialWebsite: "https://msmecodex.com",
+  supportEmail: "question24x7.com@gmail.com",
   founderName: "Tarun Kumar",
   defaultOgImage: "/assets/og-default.png",
 };
@@ -12,7 +13,7 @@ export const HOME_FAQS: readonly FaqItem[] = [
   {
     question: "Are MSMECodex apps free and privacy-first?",
     answer:
-      "All four MSMECodex apps—Mobilev, Mobilev TV, TactPDF, and Floorify 3D—are free to download on Google Play (and Homebrew for macOS Mobilev). Core media casting, document processing, and 3D floor plan viewing run locally on your device or local Wi-Fi without cloud uploads. The Android apps Mobilev, TactPDF, and Floorify 3D contain ads.",
+      "Mobilev, Mobilev TV, TactPDF and Floorify 3D are free to download on Google Play. Mobilev is also available for Mac via Homebrew. Core media casting, document processing, and 3D floor plan viewing run locally on your device or local Wi-Fi without cloud uploads. The Android apps Mobilev, TactPDF, and Floorify 3D contain ads.",
   },
   {
     question: "How do I install Mobilev on macOS?",

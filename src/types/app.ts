@@ -1,3 +1,5 @@
+import type { guides } from "../data/guides";
+
 export type DownloadType = "playstore" | "command" | "direct" | "soon";
 
 export interface PlatformDownload {
@@ -27,7 +29,7 @@ export interface AppSpecItem {
 }
 
 export interface AppDefinition {
-  readonly slug: string;
+  readonly slug: keyof typeof guides;
   readonly name: string;
   readonly packageId: string;
   readonly version: string;
@@ -56,6 +58,7 @@ export interface SiteConfig {
   readonly name: string;
   readonly url: string;
   readonly officialWebsite: string;
+  readonly supportEmail: string;
   readonly founderName: string;
   readonly defaultOgImage: string;
 }

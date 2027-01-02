@@ -1,4 +1,5 @@
 ---
+import AppGuide from "../../components/AppGuide.astro";
 import DownloadOptionCard from "../../components/DownloadOptionCard.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import { APPS } from "../../data/apps";
@@ -146,6 +147,7 @@ const ogImage = app.ogImagePath ?? (app.logoPath.endsWith(".svg") ? SITE_CONFIG.
         }
       </div>
 
+      <AppGuide slug={app.slug} />
       <FaqSection faqs={app.faqs} />
     </div>
   </section>
