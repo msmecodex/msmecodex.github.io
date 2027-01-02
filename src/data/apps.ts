@@ -296,7 +296,7 @@ export const APPS: readonly AppDefinition[] = [
     metaTitle: "Floorify 3D | 2D to 3D floor plans for Android | MSMECodex",
     metaDescription: "Turn a floor plan image or PDF into an interactive 3D model on Android. Adjust walls and floors, cast to a TV or export an OBJ, GLB or glTF file.",
     platforms: ["Android"],
-    platformBadges: [{ label: "Android 7.0+", variant: "neutral" }, { label: "Preview", variant: "accent" }],
+    platformBadges: [{ label: "Play Store (Android)", variant: "neutral" }],
     specs: [
       { label: "Platform", value: "Android 7.0+" },
       { label: "Import", value: "JPG, PNG, PDF" },
@@ -306,10 +306,11 @@ export const APPS: readonly AppDefinition[] = [
     companionLink: { label: "Open in Floorify 3D", href: "/floorify3d/" },
     downloads: [{
       os: "Android 7.0+",
-      heading: "Android preview",
-      detail: "If you already have Floorify 3D installed, open the app and choose the sample plan to try the viewer.",
-      type: "soon",
-      cta: "Public download pending",
+      heading: "Google Play Store",
+      detail: "v1.0.1 • Android 7.0+",
+      type: "playstore",
+      url: "https://play.google.com/store/apps/details?id=com.msmecodex.tactpdf",
+      cta: "Open Play Store",
     }],
     features: [
       { title: "Start with a drawing", description: "Import a floor plan image or a CAD drawing saved as a PDF. Use optional Offline AI to detect walls, openings, stairs, and symbols on-device." },
