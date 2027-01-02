@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { guides } from "../data/guides";
 import { APPS } from "../data/apps";
 import { SITE_CONFIG } from "../data/site";
 import { buildCanonicalUrl } from "../lib/seo";
@@ -18,7 +19,7 @@ export const GET: APIRoute = () => {
     }
 
     const suffix = distribution.length > 0 ? ` (${distribution.join("; ")})` : "";
-    return `- [${app.name}](${appUrl})${suffix}: ${app.heroDescription}`;
+    return `- [${app.name}](${appUrl})${suffix}: ${app.heroDescription} [${guides[app.slug].title}](${appUrl}#guide)`;
   }).join("\n");
 
   const body = `# ${SITE_CONFIG.name} Official App Hub

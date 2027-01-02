@@ -4,7 +4,7 @@ interface Props { slug: keyof typeof guides }
 const { slug } = Astro.props;
 const guide = guides[slug];
 ---
-<section id="guide" class="mb-16 grid gap-8 items-center lg:grid-cols-2 bg-white rounded-2xl border border-gray-100 p-6 md:p-10">
+<section id="guide" class="scroll-mt-24 mb-16 grid gap-8 items-center lg:grid-cols-2 bg-white rounded-2xl border border-gray-100 p-6 md:p-10">
   <div>
     <h2 class="text-2xl font-extrabold mb-4">{guide.title}</h2>
     <p class="leading-relaxed">{guide.answer}</p>

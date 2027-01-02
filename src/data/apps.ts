@@ -207,7 +207,7 @@ export const APPS: readonly AppDefinition[] = [
     tagline:
       "Offline-first PDF scanner, reader, and editor for Android 8.0+. Includes on-device English & Hindi OCR, merge/split, stamps, and passport photo studio.",
     heroDescription:
-      "Offline-first PDF scanner, reader, and editor for Android. Scanning, English & Hindi OCR, page organization, stamps, and PDF processing run 100% on-device with no account required.",
+      "Offline-first PDF scanner, reader, and editor for Android. Scanning, English & Hindi OCR, page organization, stamps, and PDF processing run on your device without an account. The Android app contains ads.",
     metaTitle: "TactPDF – Offline PDF Scanner & OCR for Android | MSMECodex",
     metaDescription:
       "Download TactPDF on Google Play Store. Offline-first PDF scanner, reader, English & Hindi OCR, and document editor for Android 8.0+.",

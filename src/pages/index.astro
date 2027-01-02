@@ -1,5 +1,6 @@
 ---
 import FaqSection from "../components/FaqSection.astro";
+import { guides } from "../data/guides";
 import { APPS } from "../data/apps";
 import { HOME_FAQS, SITE_CONFIG } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -260,35 +261,16 @@ const schema = buildOrganizationGraph(SITE_CONFIG, APPS, HOME_FAQS);
     </div>
   </section>
 
-  <!-- 4-Step Rollout Section -->
-  <section class="py-20 bg-white text-gray-900">
-    <div class="max-w-7xl mx-auto px-6 text-center">
-      <p class="text-sm uppercase tracking-widest text-gray-400">Platform Rollout</p>
-      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-gray-900">How to Get Our Apps</h2>
-    </div>
-
-    <div class="mt-16 max-w-7xl mx-auto px-6 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-      <div class="text-center">
-        <div class="mx-auto w-16 h-16 flex items-center justify-center rounded-full gradient text-white text-xl font-bold shadow">01</div>
-        <h3 class="mt-6 text-lg font-semibold text-gray-900">Choose Your App</h3>
-        <p class="mt-3 text-sm text-gray-600">Choose an app and check which platforms it supports.</p>
-      </div>
-      <div class="text-center">
-        <div class="mx-auto w-16 h-16 flex items-center justify-center rounded-full gradient text-white text-xl font-bold shadow">02</div>
-        <h3 class="mt-6 text-lg font-semibold text-gray-900">Install via Play Store</h3>
-        <p class="mt-3 text-sm text-gray-600">All 3 apps are available on Google Play Store for Android &amp; Android TV.</p>
-      </div>
-      <div class="text-center">
-        <div class="mx-auto w-16 h-16 flex items-center justify-center rounded-full gradient text-white text-xl font-bold shadow">03</div>
-        <h3 class="mt-6 text-lg font-semibold text-gray-900">macOS Homebrew for Mobilev</h3>
-        <p class="mt-3 text-sm text-gray-600">
-          Cast directly from your Mac: <code>brew install --cask msmecodex/tap/mobilev</code>.
-        </p>
-      </div>
-      <div class="text-center">
-        <div class="mx-auto w-16 h-16 flex items-center justify-center rounded-full gradient text-white text-xl font-bold shadow">04</div>
-        <h3 class="mt-6 text-lg font-semibold text-gray-900">More Platforms Soon</h3>
-        <p class="mt-3 text-sm text-gray-600">Additional desktop &amp; TV platforms will be rolled out gradually.</p>
+  <section class="py-16 bg-white text-gray-900" id="guides">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-extrabold mb-6">App guides</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        {APPS.map(app => (
+          <a href={`/apps/${app.slug}/#guide`} class="block rounded-2xl border border-gray-200 p-6 hover:border-pink-500">
+            <span class="text-sm font-semibold text-pink-700">{app.name}</span>
+            <h3 class="mt-2 font-bold">{guides[app.slug].title} →</h3>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -361,7 +343,8 @@ const schema = buildOrganizationGraph(SITE_CONFIG, APPS, HOME_FAQS);
   </div>
 
   <script>
-    import { APPS } from "../data/apps";
+    import { guides } from "../data/guides";
+import { APPS } from "../data/apps";
     import { findAppBySlug } from "../lib/catalog";
 
     document.addEventListener("DOMContentLoaded", () => {
