@@ -36,4 +36,20 @@ describe("App Catalog (SRP & OCP)", () => {
   it("collects unique supported platforms across the catalog", () => {
     expect(getSupportedPlatforms(APPS)).toEqual(["All", "Android", "Android TV", "macOS"]);
   });
+
+  it("matches every Play Store download id parameter to its app packageId", () => {
+    for (const app of APPS) {
+      const playStore = app.downloads.find((d) => d.type === "playstore");
+      expect(playStore?.url).toBeDefined();
+      const url = new URL(playStore!.url!);
+      expect(url.searchParams.get("id")).toBe(app.packageId);
+    }
+  });
+
+  it("provides a raster (non-SVG) social preview image for every app", () => {
+    for (const app of APPS) {
+      const ogImage = app.ogImagePath ?? app.logoPath;
+      expect(ogImage.endsWith(".svg")).toBe(false);
+    }
+  });
 });

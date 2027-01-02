@@ -12,7 +12,8 @@ export const APPS: readonly AppDefinition[] = [
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Android, macOS",
     inLanguage: ["en"],
-    logoPath: "/assets/apps/mobilev_logo.png",
+    logoPath: "/assets/apps/mobilev_logo_256.png",
+    ogImagePath: "/assets/apps/mobilev_logo.png",
     tagline:
       "Cast local videos, music, photos, and PDF documents directly to Android TV or Google TV over local Wi-Fi with QR pairing, subtitles & play queue.",
     heroDescription:
@@ -111,7 +112,8 @@ export const APPS: readonly AppDefinition[] = [
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Android TV, Google TV",
     inLanguage: ["en"],
-    logoPath: "/assets/apps/mobilev_logo.png",
+    logoPath: "/assets/apps/mobilev_logo_256.png",
+    ogImagePath: "/assets/apps/mobilev_logo.png",
     tagline:
       "The TV receiver for Android TV & Google TV. Auto-discovers Mobilev via mDNS, displays QR/PIN pairing, and plays cast media smoothly with Media3.",
     heroDescription:
@@ -201,6 +203,7 @@ export const APPS: readonly AppDefinition[] = [
     operatingSystem: "Android 8.0+",
     inLanguage: ["en", "hi"],
     logoPath: "/assets/apps/tactpdf_logo.svg",
+    ogImagePath: "/assets/apps/tactpdf_og.png",
     tagline:
       "Offline-first PDF scanner, reader, and editor for Android 8.0+. Includes on-device English & Hindi OCR, merge/split, stamps, and passport photo studio.",
     heroDescription:
@@ -258,9 +261,9 @@ export const APPS: readonly AppDefinition[] = [
     ],
     faqs: [
       {
-        question: "Does TactPDF work completely offline without an account?",
+        question: "Can I scan a document and recognize Hindi text offline?",
         answer:
-          "Yes. TactPDF is offline-first and requires no account. Scanning, English and Hindi OCR, page organization, stamps, and PDF processing all run 100% on your Android device.",
+          "Yes. TactPDF processes document scans, English and Hindi OCR, page organization, stamps, and PDF compression on your Android device without an account. The Android app contains ads.",
       },
       {
         question: "Which languages does TactPDF OCR support?",
@@ -307,9 +310,9 @@ export const APPS: readonly AppDefinition[] = [
     downloads: [{
       os: "Android 7.0+",
       heading: "Google Play Store",
-      detail: "v1.0.1 • Android 7.0+",
+      detail: "v1.0.1 • com.msmecodex.floorify3d",
       type: "playstore",
-      url: "https://play.google.com/store/apps/details?id=com.msmecodex.tactpdf",
+      url: "https://play.google.com/store/apps/details?id=com.msmecodex.floorify3d",
       cta: "Open Play Store",
     }],
     features: [

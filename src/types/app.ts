@@ -38,6 +38,7 @@ export interface AppDefinition {
   readonly operatingSystem: string;
   readonly inLanguage: readonly string[];
   readonly logoPath: string;
+  readonly ogImagePath?: string;
   readonly tagline: string;
   readonly heroDescription: string;
   readonly metaTitle: string;

@@ -5,14 +5,14 @@ export const SITE_CONFIG: SiteConfig = {
   url: "https://msmecodex.com",
   officialWebsite: "https://msmecodex.com",
   founderName: "Tarun Kumar",
-  defaultOgImage: "/assets/apps/mobilev_logo.png",
+  defaultOgImage: "/assets/og-default.png",
 };
 
 export const HOME_FAQS: readonly FaqItem[] = [
   {
     question: "Are MSMECodex apps free and privacy-first?",
     answer:
-      "Yes. Mobilev, Mobilev TV, and TactPDF are free to download on Google Play Store (and Homebrew for macOS Mobilev). They are local-first—your media and documents stay on your device or local Wi-Fi without cloud uploads.",
+      "All four MSMECodex apps—Mobilev, Mobilev TV, TactPDF, and Floorify 3D—are free to download on Google Play (and Homebrew for macOS Mobilev). Core media casting, document processing, and 3D floor plan viewing run locally on your device or local Wi-Fi without cloud uploads. The Android apps Mobilev, TactPDF, and Floorify 3D contain ads.",
   },
   {
     question: "How do I install Mobilev on macOS?",
@@ -25,8 +25,8 @@ export const HOME_FAQS: readonly FaqItem[] = [
       "Yes. Install Mobilev on your Android phone or Mac (sender) and Mobilev TV on your Android TV or Google TV (receiver), then pair over local Wi-Fi using QR code or 6-digit PIN.",
   },
   {
-    question: "Does TactPDF require an account or internet connection for OCR?",
+    question: "Can I scan a document and recognize Hindi text offline?",
     answer:
-      "No. TactPDF works 100% offline with no account required. Smart document scanning, English & Hindi OCR, page organization, stamps, and PDF compression all run on-device.",
+      "Yes. TactPDF processes scans and English or Hindi OCR on your Android device. You can use these features without an account. The Android app contains ads.",
   },
 ];

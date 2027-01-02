@@ -70,13 +70,16 @@ const schema = buildSimplePageGraph(SITE_CONFIG, {
           type="submit"
           class="w-full py-3.5 rounded-full font-bold gradient text-white shadow btn-glow transition cursor-pointer"
         >
-          Send Message
+          Copy Support Message
         </button>
         <div id="contact-success" class="hidden p-4 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-medium space-y-1">
-          <p>Your support message has been copied to your clipboard!</p>
+          <p>Your support message has been copied to your clipboard.</p>
           <p class="text-xs text-emerald-700">
-            Reach us directly at <a href="https://msmecodex.com" target="_blank" rel="noopener" class="underline font-bold">msmecodex.com</a> if you need immediate assistance.
+            Paste it when reaching out via the developer contact listed on our <a href="/#apps-grid" class="underline font-bold">Google Play app pages</a>. Your form text has been preserved.
           </p>
+        </div>
+        <div id="contact-error" class="hidden p-4 rounded-xl bg-amber-50 text-amber-900 text-sm font-medium">
+          Could not copy automatically. Please select and copy your message from the form above.
         </div>
       </form>
     </div>
@@ -90,15 +93,23 @@ const schema = buildSimplePageGraph(SITE_CONFIG, {
     document.getElementById("contact-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const form = e.currentTarget as HTMLFormElement;
+      const successBanner = document.getElementById("contact-success");
+      const errorBanner = document.getElementById("contact-error");
+      successBanner?.classList.add("hidden");
+      errorBanner?.classList.add("hidden");
+
       const name = (form.querySelector('input[type="text"]') as HTMLInputElement)?.value || "";
       const email = (form.querySelector('input[type="email"]') as HTMLInputElement)?.value || "";
       const app = (form.querySelector("select") as HTMLSelectElement)?.value || "";
       const message = (form.querySelector("textarea") as HTMLTextAreaElement)?.value || "";
 
       const formatted = `App: ${app}\nName: ${name}\nEmail: ${email}\nMessage: ${message}`;
-      await copyTextWithAdapter(formatted, adapter);
-      document.getElementById("contact-success")?.classList.remove("hidden");
-      form.reset();
+      const copied = await copyTextWithAdapter(formatted, adapter);
+      if (copied) {
+        successBanner?.classList.remove("hidden");
+      } else {
+        errorBanner?.classList.remove("hidden");
+      }
     });
   </script>
 </BaseLayout>

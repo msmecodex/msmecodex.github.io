@@ -23,7 +23,7 @@ const playStore = app.downloads.find((d) => d.type === "playstore");
 const brewCommand = app.downloads.find((d) => d.type === "command");
 const schema = buildSoftwareApplicationGraph(SITE_CONFIG, app);
 const gridColsClass = app.downloads.length === 1 ? "grid-cols-1" : app.downloads.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
-const ogImage = app.logoPath.endsWith(".svg") ? SITE_CONFIG.defaultOgImage : app.logoPath;
+const ogImage = app.ogImagePath ?? (app.logoPath.endsWith(".svg") ? SITE_CONFIG.defaultOgImage : app.logoPath);
 ---
 
 <BaseLayout

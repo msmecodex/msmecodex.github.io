@@ -87,7 +87,7 @@ export function buildSoftwareApplicationGraph(
         description: app.heroDescription,
         url: appUrl,
         ...(playStore?.url ? { installUrl: playStore.url } : {}),
-        image: buildCanonicalUrl(site.url, app.logoPath),
+        image: buildCanonicalUrl(site.url, app.ogImagePath ?? app.logoPath),
         inLanguage: [...app.inLanguage],
         ...(playStore ? { offers: {
           "@type": "Offer",
